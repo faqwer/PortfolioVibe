@@ -235,7 +235,6 @@ export default function ProjectTimeline({ projects }: Props) {
                         WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
                         lineHeight: 1.35,
-                        wordBreak: 'keep-all',
                         overflowWrap: 'anywhere',
                         fontWeight: isSelected ? 700 : 500,
                         color: isSelected ? 'primary.main' : 'text.primary',
