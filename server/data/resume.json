@@ -76,7 +76,8 @@
       "category": "AI / Code Quality",
       "items": [
         "Claude Code",
-        "Biome"
+        "Biome",
+        "Prettier"
       ]
     },
     {
@@ -98,6 +99,7 @@
       "start": "2018-02",
       "highlights": [
         "천재교과서·와이비엠·동아출판·와이즈캠프·대교·지학사 등 교육 출판사의 디지털교과서, 교사용 전자저작물, 학습 콘텐츠·앱 26개 프로젝트 수행",
+        "개발 경력 4년 차부터 PL로서 일정 수립·업무 분배, 기술 검토·개발 방향 결정, 코드 리뷰·품질 관리, 고객사·외부 업체 커뮤니케이션과 검수·배포까지 프로젝트 전반 관리",
         "Gulp·Webpack·esbuild 기반 빌드 환경을 13개 프로젝트에 직접 구축 — TypeScript 빌드 스크립트, dev/prod 분리, 공통 모듈 포함·제외 빌드, 공통 리소스 배포 자동화",
         "AI 디지털교과서(AIDT) 플랫폼 API 연동, 웹 접근성 모듈 개발, 학습 데이터 수집(Caliper Sensor) 연동",
         "React Native WebView 하이브리드 앱과 Unity 6 앱의 개발·빌드·배포",
