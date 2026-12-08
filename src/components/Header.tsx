@@ -1,6 +1,4 @@
-import { Avatar, Box, IconButton, Link, Stack, Tooltip, Typography } from '@mui/material';
-import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
-import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
+import { Avatar, Box, Link, Stack, Typography } from '@mui/material';
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import GitHub from '@mui/icons-material/GitHub';
 import LinkOutlined from '@mui/icons-material/LinkOutlined';
@@ -8,8 +6,6 @@ import PhoneOutlined from '@mui/icons-material/PhoneOutlined';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import type { ReactNode } from 'react';
 import type { Basics } from '../types/resume';
-import { useAppDispatch, useAppSelector } from '../store';
-import { toggleColorMode } from '../store/uiSlice';
 
 /** 사진이 없으면 이름 첫 글자로 자리를 채운다. basics.photo에 경로를 넣으면 사진으로 바뀐다. */
 function ProfilePhoto({ name, photo }: { name: string; photo?: string }) {
@@ -47,20 +43,8 @@ function ContactItem({ icon, children }: { icon: ReactNode; children: ReactNode 
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 export default function Header({ basics }: { basics: Basics }) {
-  const dispatch = useAppDispatch();
-  const mode = useAppSelector((s) => s.ui.colorMode);
-
   return (
     <Box component="header" sx={{ pt: { xs: 1, sm: 2 }, pb: { xs: 3, sm: 5 } }}>
-      {/* 상단 바: 테마 전환 */}
-      <Stack direction="row" sx={{ justifyContent: 'flex-end', mb: { xs: 1, sm: 2 } }}>
-        <Tooltip title={mode === 'light' ? '다크 모드' : '라이트 모드'}>
-          <IconButton onClick={() => dispatch(toggleColorMode())} aria-label="테마 전환">
-            {mode === 'light' ? <DarkModeOutlined /> : <LightModeOutlined />}
-          </IconButton>
-        </Tooltip>
-      </Stack>
-
       {/* 좌: 이름·직함 / 우: 사진 + 연락처. 모바일에서는 위아래로 */}
       <Stack
         direction={{ xs: 'column', sm: 'row' }}

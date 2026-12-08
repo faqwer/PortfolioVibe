@@ -55,6 +55,19 @@ export interface Project {
   highlights: string[];
   tech: string[];
   link?: string;
+  /** 기여도(본인 커밋 비중) */
+  contributions: Contribution[];
+  /** 스크린샷 경로 (public/ 기준) */
+  images: string[];
+}
+
+/** 프로젝트 기여도 한 항목. percentMax가 있으면 범위(예: 27~47%) */
+export interface Contribution {
+  /** 범위가 여러 개일 때의 구분 (예: "중3") */
+  scope?: string;
+  /** 0~100 */
+  percent: number;
+  percentMax?: number;
 }
 
 export interface Education {

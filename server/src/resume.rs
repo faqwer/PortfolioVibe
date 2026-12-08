@@ -101,6 +101,26 @@ pub struct Project {
     pub tech: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
+    /// 기여도(본인 커밋 비중). DB에서는 jsonb 컬럼 (0003 마이그레이션)
+    #[serde(default)]
+    #[sqlx(json)]
+    pub contributions: Vec<Contribution>,
+    /// 스크린샷 경로 (public/ 기준, 예: "/projects/foo-1.png")
+    #[serde(default)]
+    pub images: Vec<String>,
+}
+
+/// 프로젝트 기여도 한 항목. `percent_max`가 있으면 범위(예: 27~47%)
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Contribution {
+    /// 범위가 여러 개일 때의 구분 (예: "중3")
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    /// 0~100
+    pub percent: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub percent_max: Option<u8>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]

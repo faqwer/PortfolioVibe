@@ -1,6 +1,8 @@
 import { Box, Link, Stack, Typography } from '@mui/material';
 import type { Project } from '../types/resume';
 import TechChips from './TechChips';
+import ContributionMeter from './ContributionMeter';
+import ImageStrip from './ImageStrip';
 import { period } from '../utils/date';
 
 export function Highlights({ items }: { items: string[] }) {
@@ -50,7 +52,9 @@ export default function ProjectEntry({ project: p }: { project: Project }) {
         </Typography>
       )}
       {p.description && <Typography color="text.secondary">{p.description}</Typography>}
+      <ContributionMeter items={p.contributions ?? []} />
       <Highlights items={p.highlights} />
+      <ImageStrip images={p.images ?? []} name={p.name} />
       <TechChips items={p.tech} />
     </Stack>
   );

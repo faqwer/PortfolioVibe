@@ -153,6 +153,12 @@
             "Biome",
             "AutoHotkey",
             "Claude Code"
+          ],
+          "contributions": [
+            {
+              "scope": "중3",
+              "percent": 70
+            }
           ]
         },
         {
@@ -182,6 +188,11 @@
             "EPUB",
             "AutoHotkey",
             "Adobe Animate"
+          ],
+          "contributions": [
+            {
+              "percent": 99
+            }
           ]
         },
         {
@@ -219,6 +230,11 @@
             "GSAP",
             "Electron",
             "Adobe Animate"
+          ],
+          "contributions": [
+            {
+              "percent": 47
+            }
           ]
         },
         {
@@ -258,6 +274,11 @@
             "GSAP",
             "OverlayScrollbars",
             "Adobe Animate"
+          ],
+          "contributions": [
+            {
+              "percent": 54
+            }
           ]
         },
         {
@@ -279,6 +300,11 @@
             "esbuild",
             "Webpack",
             "AutoHotkey"
+          ],
+          "contributions": [
+            {
+              "percent": 44
+            }
           ]
         },
         {
@@ -304,6 +330,11 @@
             "esbuild-loader",
             "Electron",
             "MediaRecorder API"
+          ],
+          "contributions": [
+            {
+              "percent": 72
+            }
           ]
         },
         {
@@ -383,6 +414,12 @@
             "CreateJS",
             "HTML5",
             "CSS"
+          ],
+          "contributions": [
+            {
+              "scope": "3·4학년 수학",
+              "percent": 85
+            }
           ]
         },
         {
@@ -403,6 +440,12 @@
             "Babel",
             "Gulp",
             "turn.js"
+          ],
+          "contributions": [
+            {
+              "scope": "PLOP",
+              "percent": 100
+            }
           ]
         },
         {
@@ -565,6 +608,12 @@
             "GSAP",
             "Webpack",
             "Babel"
+          ],
+          "contributions": [
+            {
+              "scope": "키즈 수학 2020",
+              "percent": 53
+            }
           ]
         },
         {
@@ -586,6 +635,12 @@
             "CreateJS",
             "Adobe Animate",
             "Gulp"
+          ],
+          "contributions": [
+            {
+              "scope": "실과 6학년",
+              "percent": 59
+            }
           ]
         },
         {
@@ -607,6 +662,16 @@
             "GSAP",
             "D3.js",
             "Aspen(저작도구)"
+          ],
+          "contributions": [
+            {
+              "scope": "중3",
+              "percent": 37
+            },
+            {
+              "scope": "중2",
+              "percent": 30
+            }
           ]
         },
         {
@@ -627,6 +692,12 @@
             "SVG",
             "Aspen(저작도구)",
             "EPUB"
+          ],
+          "contributions": [
+            {
+              "percent": 27,
+              "percentMax": 47
+            }
           ]
         },
         {
