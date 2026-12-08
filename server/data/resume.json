@@ -1,38 +1,387 @@
 {
   "basics": {
-    "name": "홍길동",
-    "title": "Full-stack Developer",
-    "email": "you@example.com",
-    "location": "Seoul, Korea",
-    "summary": "샘플 데이터입니다. 이 파일(server/data/resume.json)을 실제 이력서 내용으로 교체하세요.",
+    "name": "이현재",
+    "title": "Frontend Developer",
+    "email": "guswo9024@naver.com",
+    "summary": "프론트엔드 개발 분야에서 웹 화면 구현부터 인터랙티브 콘텐츠, 크로스플랫폼 앱까지 폭넓은 개발 경험을 쌓아 온 개발자입니다. JavaScript와 TypeScript를 기반으로 HTML5, CSS, React Native, WebView 환경을 활용해 왔으며, esbuild를 통한 빌드 환경 구성 및 최적화로 개발 생산성과 효율을 높이는 업무도 담당해 왔습니다.\n\n다양한 프로젝트에서 PL로서 개발 업무뿐 아니라 프로젝트 진행을 주도하고 팀원들과 협업하며 결과물을 완성하는 역할을 수행해 왔습니다. 프로젝트의 요구사항과 일정에 맞춰 업무를 계획하고, 팀원 간 작업을 조율하며, 개발 과정에서 발생하는 이슈를 해결해 안정적인 서비스 구현을 이끌었습니다. 또한 코드 리뷰와 개발 규칙 정립을 통해 코드 품질을 관리하고, 팀 내 기술 공유와 협업 효율을 높이는 데에도 힘써 왔습니다.\n\n최근에는 Claude Code를 활용해 Unity 6 기반 앱을 개발하고 출시·서비스한 경험도 쌓았습니다. Biome를 활용한 코드 품질 관리와 Git, SVN 기반의 협업 환경에도 익숙하며, 새로운 기술을 적극적으로 활용해 프로젝트의 목표를 실질적인 결과물로 완성하는 실행력을 갖추고 있습니다.\n\n기술 구현에만 머무르지 않고 프로젝트의 전체 흐름과 팀의 성과를 함께 고민하며, 개발 역량과 프로젝트 리딩 역량을 바탕으로 팀과 함께 성장하는 프론트엔드 개발자입니다.",
     "links": [
-      { "label": "GitHub", "url": "https://github.com/" },
-      { "label": "Blog", "url": "https://example.com/" }
+      { "label": "GitHub", "url": "https://github.com/faqwer" }
     ]
   },
+  "competencies": [
+    { "area": "Frontend", "description": "UI 개발, 반응형 웹, 공통 컴포넌트 설계" },
+    { "area": "Build", "description": "Webpack, esbuild, 빌드·배포 환경 구성" },
+    { "area": "Performance", "description": "빌드 최적화, 공통 모듈 재사용, 개발 생산성 및 코드 품질 개선" }
+  ],
   "skills": [
-    { "category": "Frontend", "items": ["React", "TypeScript", "Redux Toolkit", "MUI"] },
-    { "category": "Backend", "items": ["Rust", "Axum", "Tokio"] },
-    { "category": "Tools", "items": ["Git", "Vite", "Docker"] }
+    { "category": "Frontend", "items": ["JavaScript", "TypeScript", "React", "jQuery", "HTML5", "CSS"] },
+    { "category": "UI / Animation", "items": ["CreateJS", "GSAP", "Canvas", "SVG", "D3.js", "Adobe Animate CC"] },
+    { "category": "Build", "items": ["Webpack", "esbuild"] },
+    { "category": "App / Runtime", "items": ["Unity 6", "C#", "React Native", "WebView", "Electron", "SQLite"] },
+    { "category": "AI / Code Quality", "items": ["Claude Code", "Biome"] },
+    { "category": "Tools & ETC", "items": ["Git", "SVN", "Figma", "AutoHotkey", "Chart.js", "Python", "EPUB"] }
   ],
   "experience": [
     {
-      "company": "샘플 회사",
-      "role": "Software Engineer",
-      "start": "2023-03",
-      "highlights": ["주요 성과 1", "주요 성과 2"],
-      "tech": ["React", "TypeScript"]
+      "company": "(주)아만타",
+      "role": "개발 1팀 · 과장 | 개발",
+      "start": "2018-02",
+      "highlights": [],
+      "tech": []
     }
   ],
   "projects": [
     {
-      "name": "PortfolioVibe",
-      "description": "React + Rust(Axum)로 만든 이력서 포트폴리오",
-      "highlights": ["RTK Query로 Rust API 연동", "MUI 라이트/다크 테마"],
-      "tech": ["React", "Redux Toolkit", "MUI", "TypeScript", "Rust", "Axum"]
+      "name": "3D 메타버스 학습 앱 (Unity)",
+      "client": "(주)아만타",
+      "start": "2026-05",
+      "end": "2026-07",
+      "role": "앱 개발, 미니게임 개발, 결제(구독) 연동, 빌드·배포",
+      "highlights": [
+        "Claude(LLM)를 개발에 활용하고, 코드 규칙과 영역별 명세(저장, 구독, 미니게임, 렌더링 등)를 문서로 관리해 AI 협업 개발 체계 구축",
+        "로딩 → 캐릭터 선택 → 3D 월드 ↔ 미니게임 4종으로 이어지는 씬 구조 구현",
+        "영어 학습 미니게임 4종 개발(알파벳 선택, 풍선 다트 단어 맞추기, 질문·답변 매칭, 3D 직소 퍼즐)과 테마별 게임 데이터 구성",
+        "RevenueCat 기반 Google Play·App Store 구독 연동, 프리미엄 판정 단일 진입점(PremiumGate) 설계",
+        "AES 암호화 JSON 저장 시스템, 오디오 매니저, 기기별 렌더링 품질 분기, 카툰 렌더링 셰이더, 포토존(촬영 후 갤러리 저장) 구현",
+        "Android APK·WebGL 빌드 자동화, 개인정보처리방침과 QR용 스토어 이동 페이지 작성"
+      ],
+      "tech": ["Unity 6", "C#", "URP", "New Input System", "RevenueCat", "WebGL", "Android", "Claude"]
+    },
+    {
+      "name": "영업용 자체 교과서(FS) 중학 영어 2·3학년",
+      "client": "(주)천재교과서",
+      "start": "2025-10",
+      "end": "2026-11",
+      "role": "Frontend 개발, 빌드 환경 구축, 공통 엔진 이식, 코드 품질 관리",
+      "highlights": [
+        "중2 영어 공통 엔진(UI, 퀴즈, 모듈, 유틸 63개 파일)과 빌드 인프라를 중3 영어로 이식해 작업 기반 구축(중3 본인 커밋 비중 70%)",
+        "esbuild 빌드 스크립트와 QR 콘텐츠용 TypeScript+Webpack 빌드 환경 구축, Biome 린트·포맷과 페이지 검사 스크립트 도입",
+        "공통 모듈 15종(오디오, 연속 재생, 영상, 신규 단어, 단어 가리기, 입력, 팝업, 판서 도구, 범위 바, 시퀀스 애니메이션 등)과 퀴즈 모듈 6종(드래그, 다중 드래그, 타일 드래그, 선긋기 등), 녹음 모듈 개발",
+        "8개 단원 Viewing·Communication 콘텐츠와 QR 목록 관리 기능 개발",
+        "Claude Code 에이전트(빌드 인프라, 공통 엔진 관리, 퀴즈 제작)를 구성해 AI 활용 개발 환경 구축",
+        "중2 영어 퀴즈(입력형, 퀴즈 메인)와 오디오 모듈 유지보수"
+      ],
+      "tech": ["TypeScript", "JavaScript", "jQuery", "CreateJS", "GSAP", "esbuild", "Webpack", "ts-loader", "esbuild-loader", "Babel", "Biome", "AutoHotkey", "Claude Code"]
+    },
+    {
+      "name": "영업용 자체 교과서(FS) 초등 실과 5·6학년",
+      "client": "(주)천재교과서",
+      "start": "2025-05",
+      "end": "2026-02",
+      "role": "Frontend 개발 총괄, 빌드 환경 구축, 공통 모듈 개발",
+      "highlights": [
+        "실과 5·6학년 DVD·QR·EPUB 콘텐츠를 단독 개발(본인 커밋 비중 99%)",
+        "TypeScript로 작성한 esbuild 빌드 스크립트(엔트리 목록, dev, build, 로컬 서버)와 QR 콘텐츠용 Webpack 빌드 환경을 직접 구축",
+        "공통 UI·미디어 모듈 개발: MP3·MP4 플레이어, 판서 도구, 칠판, 색상 선택, 스티커, 슬라이더 패널, 탭 내비게이션, 쓰기 제한, 시퀀스 애니메이션",
+        "수업용 게임 도구(점수판, 주사위, 타이머) 개발, EPUB 패키징과 Electron 썸네일 캡처 도구 적용"
+      ],
+      "tech": ["TypeScript", "JavaScript", "jQuery", "CreateJS", "GSAP", "esbuild", "Webpack", "ts-loader", "esbuild-loader", "Babel", "Electron", "EPUB", "AutoHotkey", "Adobe Animate"]
+    },
+    {
+      "name": "영업용 자체 교과서(FS) 초등 음악 5·6학년",
+      "client": "(주)천재교과서",
+      "start": "2025-05",
+      "end": "2026-01",
+      "role": "Frontend 개발",
+      "highlights": [
+        "음악 5학년 QR 콘텐츠의 TypeScript 개발 환경 구성과 토너먼트 게임 개발",
+        "음악 6학년 차시 마무리 콘텐츠 개발"
+      ],
+      "tech": ["TypeScript", "GSAP", "Adobe Animate"]
+    },
+    {
+      "name": "AI 디지털교과서(AIDT) 중2 영어·초등 수학",
+      "client": "(주)천재교과서",
+      "start": "2025-02",
+      "end": "2025-08",
+      "role": "Frontend 개발, 웹 접근성 구현, 빌드 환경 구축",
+      "highlights": [
+        "중2 영어 9개 단원 개발, esbuild 빌드 환경을 직접 구축하고 공통 모듈 포함·제외 빌드를 분리(본인 커밋 비중 47%)",
+        "웹 접근성 모듈 5종 개발(접근성 상태 관리, 팝업·서브팝업·영상 접근성, tabindex·포커스·키보드 탐색)",
+        "퀴즈 모듈(입력형, 정답 확인, 점 잇기, 문항 세트)과 단어, 음성, 읽기 활동, 팝업 영상, 플로팅 UI, 오디오 도구 모듈 개발",
+        "Electron 기반 HTML 썸네일 일괄 캡처 도구를 개선해 적용",
+        "초등 수학 5·6학년 AIDT 페이지 개발: 그래프 색칠, 정사각형 배열, 수식 입력, 클릭·드래그 유도, 놀이 활동, 번역 모듈"
+      ],
+      "tech": ["TypeScript", "esbuild", "GSAP", "Electron", "Adobe Animate"]
+    },
+    {
+      "name": "밀크티 레벨 단어 학습",
+      "client": "(주)천재교과서",
+      "start": "2025-01",
+      "end": "2025-11",
+      "role": "Frontend 개발, 빌드 환경 구축, 게임형 콘텐츠 개발",
+      "highlights": [
+        "esbuild 빌드 환경 구축(7단계 레벨, 264개 학습 유닛 규모 프로젝트)",
+        "사전 진단 → 단어 → 읽기 → 쓰기 → 게임 → 리포트로 이어지는 학습 흐름 모듈 개발",
+        "단어 게임 9종 구현(파이프라인, 퍼즐, 빌더, 인형, 폭탄, 볼링, 드론, 미래도시, 마법약)",
+        "말하기 시작, 키보드 연결 여부 감지, 플랫폼 API·폰트 테스트 모듈 개발"
+      ],
+      "tech": ["TypeScript", "esbuild", "GSAP", "OverlayScrollbars", "Adobe Animate"]
+    },
+    {
+      "name": "밀크티 초등 영어 3·4학년 학습 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2024-12",
+      "end": "2025-01",
+      "role": "Frontend 개발, 빌드 환경 구축, 공통 모듈 개발",
+      "highlights": [
+        "esbuild 빌드 환경(dev/prod, 공통 리소스 빌드, 로컬 서버)을 직접 구축해 37개 차시 콘텐츠 개발(본인 커밋 비중 54%)",
+        "인트로, ABC 송, 알파벳 학습, 챈트, 알파벳 쓰기로 이어지는 차시 흐름 구현",
+        "알파벳 학습 모듈 4종(듣기, 터치하며 듣기, 드래그 앤 드롭, 보고 터치하기), 필기 보정(lazy brush) 기반 쓰기, 단어 매칭, 자막 동기화 모듈 개발"
+      ],
+      "tech": ["TypeScript", "esbuild", "GSAP", "OverlayScrollbars", "Adobe Animate"]
+    },
+    {
+      "name": "중·고등 영업용 자체 교과서(FS) DVD·QR 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2024-03",
+      "end": "2026-06",
+      "role": "Frontend 개발, 빌드 환경 구축",
+      "highlights": [
+        "출판사 영업용 자체 교과서의 중1 영어 콘텐츠 약 500페이지 개발, QR 콘텐츠용 TypeScript+Webpack 빌드 환경 구축(본인 커밋 비중 44%)",
+        "중·고등 사회 TypeScript 공통 모듈(전역 오디오, Animate 설정), 판서 도구, 업데이트 관리, 모달 UI 컴포넌트 30종 개발",
+        "기가(기술·가정) 퀴즈 모듈(정답 확인, 서술형)과 TypeScript 게임 콘텐츠 개발"
+      ],
+      "tech": ["TypeScript", "JavaScript", "CreateJS", "GSAP", "esbuild", "Webpack", "AutoHotkey"]
+    },
+    {
+      "name": "AI 디지털교과서(AIDT) 중1 영어",
+      "client": "(주)천재교과서",
+      "start": "2024-02",
+      "end": "2025-06",
+      "role": "Frontend 개발, LMS API 연동, 빌드 환경 구축, 개발 도구 제작",
+      "highlights": [
+        "TypeScript+Webpack 빌드 환경(로컬·서버 빌드 분리, 단원별 빌드 스크립트)을 직접 구축해 9개 단원 콘텐츠 개발(본인 커밋 비중 72%)",
+        "postMessage 기반 AIDT 플랫폼 API 래퍼를 개발해 LMS 데이터 조회, 학습 활동 데이터 저장·조회, 플랫폼 도구(OCR 등) 호출, 오류 이력 기록 구현",
+        "녹음(MediaRecorder), 롤플레이, 번역, 읽기, 스크립트, 사운드 매니저 등 TypeScript 모듈 15종 개발",
+        "Electron 기반 HTML 썸네일 일괄 캡처 도구 개발(하위 폴더의 index.html 자동 탐색 후 poster.png 생성)",
+        "같은 API 래퍼를 초등 4학년 영어 AIDT에 적용"
+      ],
+      "tech": ["TypeScript", "JavaScript", "CreateJS", "GSAP", "Webpack", "ts-loader", "esbuild-loader", "Electron", "MediaRecorder API"]
+    },
+    {
+      "name": "밀크티 AI 하이라이트",
+      "client": "(주)천재교과서",
+      "start": "2023-04",
+      "end": "2023-07",
+      "role": "Frontend 개발, 빌드 환경 구축",
+      "highlights": [
+        "Webpack 빌드 환경 구축, 사운드 매니저와 재생 큐 공통 모듈 개발",
+        "듣고 따라 말하기, 듣고 고르기, 읽고 드래그, 보고 쓰기, 단어 카드, 룰렛 등 학습 활동 모듈 20종 이상 개발"
+      ],
+      "tech": ["JavaScript (ES6 Class)", "CreateJS", "Webpack", "Babel"]
+    },
+    {
+      "name": "밀크티 버터몬 (초등 수학 게임형 학습 앱)",
+      "client": "(주)천재교과서",
+      "start": "2022-09",
+      "end": "2026-11",
+      "role": "Frontend 개발, 하이브리드 앱(React Native) 연동, 앱 빌드·배포",
+      "highlights": [
+        "React Native WebView 앱과 HTML 콘텐츠 사이의 이벤트 통신, 리소스 관리, 화면 스케일링, 토스트 메시지 모듈 개발",
+        "진단평가, 학습 분석, 포인트 계산, 캐릭터 공격 연출, 선택형·입력형·숫자 키패드 퀴즈 등 게임형 학습 모듈 개발(콘텐츠 240개 차시)",
+        "운영 APK의 백신 오탐 원인(공개 debug keystore 서명 등)을 분석하고, 서명 변경과 서버별 빌드 가이드를 작성"
+      ],
+      "tech": ["JavaScript", "React Native", "WebView", "SQLite", "Webpack", "Babel", "esbuild-loader", "GSAP", "CreateJS"]
+    },
+    {
+      "name": "밀크티 한자 / 아이한자",
+      "client": "(주)천재교과서",
+      "start": "2022-01",
+      "end": "2023-10",
+      "role": "Frontend 개발, 빌드 환경 구축, 게임형 콘텐츠 개발",
+      "highlights": [
+        "Webpack(dev/build 분리) 빌드 환경을 직접 구축해 콘텐츠 번들링 표준화",
+        "인트로, 가이드, 게임, 리뷰, 엔딩 단계로 구성된 학습 흐름과 퀴즈 베이스 클래스 설계(모듈 28종)",
+        "아이한자 게임형 학습 코너 15종 이상 구현(보석 광산, 통나무 열차, 해적선, 롤러코스터, 사다리, 풍선 다리, 두더지 등)과 한자 쓰기 보드, 스토리 코딩 4종 개발(모듈 42종)"
+      ],
+      "tech": ["JavaScript (ES6 Class)", "CreateJS", "GSAP", "Webpack", "Babel", "esbuild-loader", "Adobe Animate"]
+    },
+    {
+      "name": "밀크티 HTML5 수학·사회 교과 개편",
+      "client": "(주)천재교과서",
+      "start": "2022-01",
+      "end": "2023-03",
+      "role": "콘텐츠 개편, 공통 모듈 유지보수",
+      "highlights": [
+        "3·4학년 수학 콘텐츠 353개를 밀크티·해법 출판사별 교과서에 맞춰 개편(본인 커밋 비중 85%)",
+        "3~6학년 사회 콘텐츠 160개 이상 개편, 영상 퀴즈와 하브루타(토론형) 모듈 유지보수"
+      ],
+      "tech": ["JavaScript", "jQuery", "CreateJS", "HTML5", "CSS"]
+    },
+    {
+      "name": "밀크티 아이잉글리시 / PLOP",
+      "client": "(주)천재교과서",
+      "start": "2021-04",
+      "end": "2023-04",
+      "role": "Frontend 개발, 빌드 환경 구축",
+      "highlights": [
+        "Webpack(dev/prod) 빌드 설정을 구성해 액티비티 단위 번들 빌드",
+        "쿠키 만들기, 숨바꼭질, 단어 만들기, 카드 탭, 드래그 선택 등 영어 액티비티 모듈 개발",
+        "PLOP 인터랙티브 영어 그림책(플립북, 애니메이션북, 인터랙션북)과 말하기·쓰기·캐치 게임 콘텐츠를 단독 개발(본인 커밋 비중 100%)"
+      ],
+      "tech": ["JavaScript (ES6 Class)", "CreateJS", "Webpack", "Babel", "Gulp", "turn.js"]
+    },
+    {
+      "name": "중학 음악 교사용 콘텐츠",
+      "client": "지학사",
+      "start": "2021-03",
+      "end": "2021-04",
+      "role": "Frontend 개발",
+      "highlights": [
+        "중학 음악 추가 자료 콘텐츠 페이지 개발(페이지별 Webpack 번들)"
+      ],
+      "tech": ["JavaScript", "HTML5", "CSS", "Webpack"]
+    },
+    {
+      "name": "초등 사회 교사용 전자저작물(DVD)·디지털교과서",
+      "client": "(주)천재교과서",
+      "start": "2020-09",
+      "end": "2026-10",
+      "role": "Frontend 개발, 빌드 파이프라인 구축, 공통 모듈 개발",
+      "highlights": [
+        "3~6학년 사회 교사용 DVD 콘텐츠를 4차에 걸쳐 개발(2024년 5·6학년 기준 약 1,480페이지)",
+        "SVG 지도(백지도) 생성·편집 모듈 개발, 결과 화면을 이미지로 저장하는 기능 구현(html2canvas, canvg, FileSaver)",
+        "단원 마무리 게임 12종, 숨은그림찾기, VR 360 뷰어, 영상·이미지·슬라이드·용어사전 모달 등 공통 UI 컴포넌트 개발",
+        "2023년 TypeScript+Webpack 공통 모듈 빌드를 도입했고, 2024년에는 esbuild 기반 빌드 스크립트(dev, prod, 전체 빌드, 디스크별 공통 리소스 배포, 로컬 서버)를 직접 구축",
+        "AutoHotkey 매크로로 페이지별 HTML/CSS/TS 파일 생성 자동화",
+        "디지털교과서(DT) 사회 페이지별 Webpack 번들링과 학습 데이터 수집(Caliper Sensor) 연동"
+      ],
+      "tech": ["JavaScript", "TypeScript", "HTML5", "CSS", "D3.js", "Raphael", "Snap.svg", "html2canvas", "CreateJS", "Webpack", "esbuild", "NW.js", "AutoHotkey"]
+    },
+    {
+      "name": "초등 수학 3·5·6학년 콘텐츠",
+      "client": "(주)대교",
+      "start": "2020-09",
+      "end": "2021-10",
+      "role": "Frontend 개발",
+      "highlights": [
+        "용어 사전, 스크롤 콘텐츠 등 일부 콘텐츠 개발"
+      ],
+      "tech": ["JavaScript", "HTML5", "CSS", "CreateJS"]
+    },
+    {
+      "name": "해법 국어·사회 학습 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2020-07",
+      "end": "2024-06",
+      "role": "Frontend 개발, 게임형 퀴즈 개발",
+      "highlights": [
+        "학기·방학 과정 국어 콘텐츠 235개, 사회 콘텐츠 62개 개발",
+        "게임형 퀴즈 11종 구현(트럭, 모험, 풍선, 마녀, 배, 기계, 카드 매칭, 비행기, 투석기, 깨우기, 미로)",
+        "영상 퀴즈, 읽기 속도 조절 스크롤, 그리기 모듈 개발"
+      ],
+      "tech": ["JavaScript", "CreateJS", "HTML5", "Adobe Animate"]
+    },
+    {
+      "name": "밀크티 초등 영어 교과학습 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2019-10",
+      "end": "2020-06",
+      "role": "Frontend 개발, 공통 모듈 적용",
+      "highlights": [
+        "3~6학년 영어 콘텐츠에 브리지 연동 공통 모듈과 말하기 녹음 모듈(recorder) 적용"
+      ],
+      "tech": ["JavaScript", "jQuery", "HTML5", "CSS", "CreateJS", "MediaRecorder API"]
+    },
+    {
+      "name": "T셀파 초등 국어 수업 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2019-08",
+      "end": "2020-09",
+      "role": "Frontend 개발",
+      "highlights": [
+        "5·6학년 국어·국어활동 교사용 수업 콘텐츠 개발",
+        "골든벨 퀴즈 게임(타이머, 문항 진행, 정답 체크), 화면 비율 반응형 스케일링, 이미지 확대, 스프라이트 애니메이션 모듈 개발"
+      ],
+      "tech": ["JavaScript", "jQuery", "HTML5", "CSS", "Gulp"]
+    },
+    {
+      "name": "와이즈캠프 프리미엄 수학·초등 영어",
+      "client": "와이즈캠프",
+      "start": "2019-05",
+      "end": "2020-06",
+      "role": "Frontend 개발, 공통 모듈 개발, 빌드 환경 구축",
+      "highlights": [
+        "1~6학년 수학 5개 영역(수와 연산, 도형, 측정, 규칙성, 자료와 가능성) 콘텐츠 개발",
+        "Gulp 빌드로 공통 모듈 배포, 디버그 코드 제거, 난독화 자동화",
+        "문항·풀이 섹션 관리자와 퀴즈 모듈 20종 이상 개발(SVG 선긋기, 다중 드래그, 개수 세기, 팝업 선택, 쓰기, 판서 도구 등)",
+        "초등 3·4학년 영어 겨울방학 콘텐츠와 미니게임(치즈 잡기, 파리 잡기, 미로, 파닉스) 개발"
+      ],
+      "tech": ["JavaScript", "HTML5", "CSS", "SVG", "GSAP", "CreateJS", "Gulp", "Adobe Animate"]
+    },
+    {
+      "name": "밀크티 키즈·저학년 학습 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2019-04",
+      "end": "2025-04",
+      "role": "Frontend 개발, 공통 퀴즈 모듈 확장",
+      "highlights": [
+        "교과학습용 퀴즈 공통 모듈을 키즈 국어·수학에 이식하고, 획 따라 그리기, 글자 따라쓰기, 색칠하기, 드래그 개수 세기, 커서 드로잉 유형을 추가",
+        "키즈 수학(2020) 콘텐츠 개발 주도(본인 커밋 비중 53%)",
+        "창의수학(2022)은 Webpack 기반 ES6 클래스 구조로 전환해 Base, QuizBase, 이벤트 브로드캐스트와 인터랙션 모듈(Tap, Drag, Line, Rub, Puzzle 등) 14종 구성",
+        "엔트리 코딩 길찾기 코너, 밀크티 샘플 콘텐츠 등 단기 콘텐츠 개발"
+      ],
+      "tech": ["JavaScript (ES6 Class)", "jQuery", "HTML5", "CSS", "CreateJS", "GSAP", "Webpack", "Babel"]
+    },
+    {
+      "name": "초등 교사용 전자저작물 HTML 전환",
+      "client": "(주)천재교과서",
+      "start": "2018-12",
+      "end": "2025-10",
+      "role": "Frontend 개발, Flash 콘텐츠 HTML 전환",
+      "highlights": [
+        "3~6학년 영어 교사용 Flash 콘텐츠를 HTML5로 전환(오디오·비디오 플레이어, 퀴즈, 단어장, 드래그 모듈)",
+        "5·6학년 실과 교사용 콘텐츠 애니메이션 개발(실과 6학년 본인 커밋 비중 59%)",
+        "중3 디지털교과서 페이지 콘텐츠 개발(Gulp 빌드)"
+      ],
+      "tech": ["JavaScript", "jQuery", "HTML5", "CSS", "CreateJS", "Adobe Animate", "Gulp"]
+    },
+    {
+      "name": "중학 영어 디지털교과서·교사용 콘텐츠",
+      "client": "동아출판",
+      "start": "2018-10",
+      "end": "2024-02",
+      "role": "Frontend 개발",
+      "highlights": [
+        "중2·중3 영어 디지털교과서 단원별 페이지 개발, 학습 데이터 수집(Caliper Sensor) 연동(중3 본인 커밋 비중 37%)",
+        "중1~3 영어 교사용 콘텐츠 개발: 듣기·따라 말하기, 읽기, 스크립트 플레이어, 단어 카드 드래그, 스토리 만들기, 미니 토크 등 활동 모듈(중2 본인 커밋 비중 30%)"
+      ],
+      "tech": ["JavaScript", "jQuery", "HTML5", "CSS", "CreateJS", "GSAP", "D3.js", "Aspen(저작도구)"]
+    },
+    {
+      "name": "고등 영어 교사용 e-Book·디지털교과서",
+      "client": "(주)와이비엠",
+      "start": "2018-10",
+      "end": "2022-11",
+      "role": "e-Book 콘텐츠 제작·퍼블리싱, 디지털교과서 패키징",
+      "highlights": [
+        "고등 영어 교과서 3종(D0, D1, D2)의 교사용 e-Book을 저작도구 기반으로 제작(본인 커밋 비중 27~47%)",
+        "교과서 PDF 페이지를 SVG 레이어로 구성하고 위젯(오디오, 영상, 팝업)을 매핑, Chromium 기반 실행 런타임으로 DVD 패키징",
+        "디지털교과서 EPUB 패키징 및 검수 대응"
+      ],
+      "tech": ["HTML5", "CSS", "JavaScript", "SVG", "Aspen(저작도구)", "EPUB"]
+    },
+    {
+      "name": "밀크티 2015교육과정 수학 교과학습 콘텐츠",
+      "client": "(주)천재교과서",
+      "start": "2018-02",
+      "end": "2022-03",
+      "role": "Frontend 개발, 하이브리드 앱 연동, 공통 모듈 개발, 학습 데이터 처리",
+      "highlights": [
+        "1~6학년 대상 HTML 기반 콘텐츠와 영상 개발·연동(학기 교과학습, 여름·겨울방학 특강 포함, 본인 커밋 기준 400개 이상의 차시)",
+        "네이티브 브리지 API 27종을 연동해 영상·사운드 재생, 학습 진도 저장, 이어하기, 학습 완료 처리 구현",
+        "브라우저에서 네이티브 API를 대체 동작하게 해서 앱을 설치하지 않고도 개발과 QA를 할 수 있는 환경 구축",
+        "퀴즈 유형 12종을 jQuery 플러그인 공통 모듈로 표준화(단일·다중·동일 선택, 드래그, 선긋기, 방향 선긋기, 그리기, 개수 세기, 순서 세기, 시계, 회전 등)하고, 인트로 → 퀴즈 → 아웃트로 진행 구조를 공통화",
+        "게임형 퀴즈 콘텐츠 '퀴즈팡팡' 6종 구현(낚시, 농구, 두더지, 문, 바나나, 인형뽑기)",
+        "판서 도구(펜·지우개), Adobe Animate 캐릭터 애니메이션 제어 모듈 개발"
+      ],
+      "tech": ["JavaScript", "jQuery", "HTML5", "CSS", "CreateJS", "GSAP", "Canvas", "Adobe Animate", "Gulp"]
     }
   ],
   "education": [
-    { "school": "샘플 대학교", "degree": "컴퓨터공학 학사", "start": "2017-03", "end": "2023-02" }
+    { "school": "KH정보교육학원", "degree": "[NCS] 응용SW엔지니어 및 DB엔지니어 양성과정 (서울)", "start": "2017-06", "end": "2018-01" },
+    { "school": "인제대학교", "degree": "정보통신공학과 학사 (김해)", "start": "2012-03", "end": "2018-02" },
+    { "school": "방어진고등학교", "degree": "졸업 (울산)", "start": "2009-03", "end": "2012-02" }
   ]
 }
