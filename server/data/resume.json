@@ -131,6 +131,12 @@
             "WebGL",
             "Android",
             "Claude"
+          ],
+          "images": [
+            "/projects/english-forest-1.webp",
+            "/projects/english-forest-2.webp",
+            "/projects/english-forest-3.webp",
+            "/projects/english-forest-4.webp"
           ]
         },
         {
