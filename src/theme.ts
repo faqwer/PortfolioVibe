@@ -26,10 +26,10 @@ export function buildTheme(mode: ColorMode) {
           return {
             // 한글은 어절 단위로 줄바꿈해 가독성을 높이고, 긴 URL·영문은 넘치지 않게 끊는다
             body: { wordBreak: 'keep-all', overflowWrap: 'break-word' },
-            // 표준 속성 (Firefox, Chrome 121+, Edge, Safari 18.2+)
-            '*': { scrollbarWidth: 'thin', scrollbarColor: `${thumb} transparent` },
-            // 표준 속성을 모르는 구형 WebKit 브라우저용
+            // Chrome·Edge·Safari: ::-webkit-scrollbar로 그려야 양 끝 화살표를 숨길 수 있다
+            // (표준 scrollbar-width/color를 함께 쓰면 Chrome이 이 스타일을 무시하고 화살표가 남는다)
             '*::-webkit-scrollbar': { width: 8, height: 8 },
+            '*::-webkit-scrollbar-button': { display: 'none', width: 0, height: 0 },
             '*::-webkit-scrollbar-track': { background: 'transparent' },
             '*::-webkit-scrollbar-thumb': {
               backgroundColor: thumb,
@@ -38,6 +38,10 @@ export function buildTheme(mode: ColorMode) {
               backgroundClip: 'content-box',
             },
             '*::-webkit-scrollbar-thumb:hover': { backgroundColor: thumbHover },
+            // ::-webkit-scrollbar를 모르는 브라우저(Firefox)는 표준 속성으로. 얇은 막대에는 화살표가 없다
+            '@supports not selector(::-webkit-scrollbar)': {
+              '*': { scrollbarWidth: 'thin', scrollbarColor: `${thumb} transparent` },
+            },
           };
         },
       },
