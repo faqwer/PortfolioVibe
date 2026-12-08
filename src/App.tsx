@@ -36,11 +36,11 @@ function Resume() {
     <>
       <Header basics={data.basics} />
       <Stack spacing={2.5} sx={{ pb: 8 }}>
+        {data.education.length > 0 && <EducationSection education={data.education} />}
         {data.competencies.length > 0 && <CompetenciesSection competencies={data.competencies} />}
+        {data.skills.length > 0 && <SkillsSection skills={data.skills} />}
         {data.experience.length > 0 && <ExperienceSection experience={data.experience} />}
         {data.projects.length > 0 && <ProjectsSection projects={data.projects} />}
-        {data.skills.length > 0 && <SkillsSection skills={data.skills} />}
-        {data.education.length > 0 && <EducationSection education={data.education} />}
       </Stack>
     </>
   );
