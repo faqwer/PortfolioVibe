@@ -1,0 +1,38 @@
+{
+  "basics": {
+    "name": "홍길동",
+    "title": "Full-stack Developer",
+    "email": "you@example.com",
+    "location": "Seoul, Korea",
+    "summary": "샘플 데이터입니다. 이 파일(server/data/resume.json)을 실제 이력서 내용으로 교체하세요.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/" },
+      { "label": "Blog", "url": "https://example.com/" }
+    ]
+  },
+  "skills": [
+    { "category": "Frontend", "items": ["React", "TypeScript", "Redux Toolkit", "MUI"] },
+    { "category": "Backend", "items": ["Rust", "Axum", "Tokio"] },
+    { "category": "Tools", "items": ["Git", "Vite", "Docker"] }
+  ],
+  "experience": [
+    {
+      "company": "샘플 회사",
+      "role": "Software Engineer",
+      "start": "2023-03",
+      "highlights": ["주요 성과 1", "주요 성과 2"],
+      "tech": ["React", "TypeScript"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "PortfolioVibe",
+      "description": "React + Rust(Axum)로 만든 이력서 포트폴리오",
+      "highlights": ["RTK Query로 Rust API 연동", "MUI 라이트/다크 테마"],
+      "tech": ["React", "Redux Toolkit", "MUI", "TypeScript", "Rust", "Axum"]
+    }
+  ],
+  "education": [
+    { "school": "샘플 대학교", "degree": "컴퓨터공학 학사", "start": "2017-03", "end": "2023-02" }
+  ]
+}
