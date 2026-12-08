@@ -31,6 +31,7 @@
 - 날짜는 `"YYYY-MM"` 문자열, `end`가 없으면 "현재"로 표시.
 - MUI는 `sx`와 `Stack`/`Box` 위주. 색은 `theme.ts` 팔레트를 쓰고 하드코딩하지 않는다.
 - 새 의존성은 꼭 필요할 때만.
+- **Rust 코드·의존성은 rustc 1.92(Vercel 빌드 환경)에서 빌드돼야 한다.** `Cargo.toml`의 `rust-version = "1.92"` 덕분에 `cargo update`/`cargo add`는 호환 버전만 고른다. 의존성을 바꾸면 `cargo +1.92 build --bins`로 확인. Vercel의 rustc가 올라가면 `rust-version`도 함께 올린다.
 
 ## 비밀 정보
 
