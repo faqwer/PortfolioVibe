@@ -55,13 +55,14 @@ cargo build      # lib + server + resume(Vercel 함수) 전부
 
 ## Git
 
-- **main에 직접 커밋하지 않는다.** 작업 시작 전 main에서 `<type>/<kebab-case>` 브랜치를 따고, 검증 후 `main`에 `--no-ff`로 머지한 뒤 브랜치를 삭제한다.
+- **원격 브랜치 방식. main에 직접 커밋·push하지 않는다.** 최신 main에서 `<type>/<kebab-case>` 브랜치를 따서 커밋 → 로컬 검증 → **브랜치를 GitHub에 push**(Vercel Preview 배포) → PR → **사용자 승인 후** merge commit으로 main 머지(Vercel Production 배포) → 로컬 main pull, 브랜치 삭제.
+- 작업 브랜치 push는 흐름의 일부로 허용. main 머지는 반드시 사용자 승인.
 - 커밋 메시지: Conventional Commits + 한국어 설명 (`feat: 자격증 섹션 추가`).
-- push는 사용자가 요청할 때만. 자세한 절차는 `/git-workflow`.
+- `gh` CLI 미설치: PR은 `https://github.com/faqwer/PortfolioVibe/compare/main...<branch>?expand=1` 링크로 사용자에게 요청. 자세한 절차는 `/git-workflow`.
 
 ## 스킬
 
 - `/resume-update` — 이력서 내용 반영 (+ seed)
 - `/add-section` — 이력서에 새 항목/섹션 추가 (rs + ts + 마이그레이션 + db.rs + 컴포넌트)
 - `/verify` — 빌드 2종 + 서버 실행 + API/화면 확인
-- `/git-workflow` — 브랜치 생성 → 커밋 → 검증 → main 머지
+- `/git-workflow` — 브랜치 생성 → 커밋 → 검증 → 브랜치 push(Preview) → PR → 승인 후 main 머지
