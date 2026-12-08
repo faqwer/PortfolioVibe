@@ -173,6 +173,12 @@
               "scope": "중3",
               "percent": 70
             }
+          ],
+          "images": [
+            "/projects/fs-mid-eng-1.webp",
+            "/projects/fs-mid-eng-2.webp",
+            "/projects/fs-mid-eng-3.webp",
+            "/projects/fs-mid-eng-4.webp"
           ]
         },
         {
@@ -207,6 +213,12 @@
             {
               "percent": 99
             }
+          ],
+          "images": [
+            "/projects/fs-elem-practical-1.webp",
+            "/projects/fs-elem-practical-2.webp",
+            "/projects/fs-elem-practical-3.webp",
+            "/projects/fs-elem-practical-4.webp"
           ]
         },
         {
@@ -223,6 +235,12 @@
             "TypeScript",
             "GSAP",
             "Adobe Animate"
+          ],
+          "images": [
+            "/projects/fs-elem-music-1.webp",
+            "/projects/fs-elem-music-2.webp",
+            "/projects/fs-elem-music-3.webp",
+            "/projects/fs-elem-music-4.webp"
           ]
         },
         {
@@ -249,6 +267,12 @@
             {
               "percent": 47
             }
+          ],
+          "images": [
+            "/projects/aidt-mid2-eng-math-1.webp",
+            "/projects/aidt-mid2-eng-math-2.webp",
+            "/projects/aidt-mid2-eng-math-3.webp",
+            "/projects/aidt-mid2-eng-math-4.webp"
           ]
         },
         {
@@ -269,6 +293,12 @@
             "GSAP",
             "OverlayScrollbars",
             "Adobe Animate"
+          ],
+          "images": [
+            "/projects/milkt-level-words-1.webp",
+            "/projects/milkt-level-words-2.webp",
+            "/projects/milkt-level-words-3.webp",
+            "/projects/milkt-level-words-4.webp"
           ]
         },
         {
@@ -319,6 +349,12 @@
             {
               "percent": 44
             }
+          ],
+          "images": [
+            "/projects/fs-mid-high-1.webp",
+            "/projects/fs-mid-high-2.webp",
+            "/projects/fs-mid-high-3.webp",
+            "/projects/fs-mid-high-4.webp"
           ]
         },
         {
@@ -349,6 +385,11 @@
             {
               "percent": 72
             }
+          ],
+          "images": [
+            "/projects/aidt-mid1-eng-1.webp",
+            "/projects/aidt-mid1-eng-2.webp",
+            "/projects/aidt-mid1-eng-3.webp"
           ]
         },
         {
@@ -366,6 +407,12 @@
             "CreateJS",
             "Webpack",
             "Babel"
+          ],
+          "images": [
+            "/projects/ai-highlight-1.webp",
+            "/projects/ai-highlight-2.webp",
+            "/projects/ai-highlight-3.webp",
+            "/projects/ai-highlight-4.webp"
           ]
         },
         {
@@ -389,6 +436,12 @@
             "esbuild-loader",
             "GSAP",
             "CreateJS"
+          ],
+          "images": [
+            "/projects/buttermon-1.webp",
+            "/projects/buttermon-2.webp",
+            "/projects/buttermon-3.webp",
+            "/projects/buttermon-4.webp"
           ]
         },
         {
@@ -410,6 +463,12 @@
             "Babel",
             "esbuild-loader",
             "Adobe Animate"
+          ],
+          "images": [
+            "/projects/milkt-hanja-1.webp",
+            "/projects/milkt-hanja-2.webp",
+            "/projects/milkt-hanja-3.webp",
+            "/projects/milkt-hanja-4.webp"
           ]
         },
         {
@@ -506,6 +565,12 @@
             "esbuild",
             "NW.js",
             "AutoHotkey"
+          ],
+          "images": [
+            "/projects/elem-social-1.webp",
+            "/projects/elem-social-2.webp",
+            "/projects/elem-social-3.webp",
+            "/projects/elem-social-4.webp"
           ]
         },
         {
@@ -522,6 +587,12 @@
             "HTML5",
             "CSS",
             "CreateJS"
+          ],
+          "images": [
+            "/projects/daekyo-elem-math-1.webp",
+            "/projects/daekyo-elem-math-2.webp",
+            "/projects/daekyo-elem-math-3.webp",
+            "/projects/daekyo-elem-math-4.webp"
           ]
         },
         {
@@ -628,6 +699,12 @@
               "scope": "키즈 수학 2020",
               "percent": 53
             }
+          ],
+          "images": [
+            "/projects/milkt-kids-1.webp",
+            "/projects/milkt-kids-2.webp",
+            "/projects/milkt-kids-3.webp",
+            "/projects/milkt-kids-4.webp"
           ]
         },
         {
@@ -686,6 +763,12 @@
               "scope": "중2",
               "percent": 30
             }
+          ],
+          "images": [
+            "/projects/donga-mid-eng-1.webp",
+            "/projects/donga-mid-eng-2.webp",
+            "/projects/donga-mid-eng-3.webp",
+            "/projects/donga-mid-eng-4.webp"
           ]
         },
         {
@@ -712,6 +795,11 @@
               "percent": 27,
               "percentMax": 47
             }
+          ],
+          "images": [
+            "/projects/ybm-high-eng-1.webp",
+            "/projects/ybm-high-eng-2.webp",
+            "/projects/ybm-high-eng-3.webp"
           ]
         },
         {
@@ -738,6 +826,11 @@
             "Canvas",
             "Adobe Animate",
             "Gulp"
+          ],
+          "images": [
+            "/projects/milkt-math-2015-1.webp",
+            "/projects/milkt-math-2015-2.webp",
+            "/projects/milkt-math-2015-3.webp"
           ]
         }
       ]

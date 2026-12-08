@@ -3,6 +3,9 @@ import type { Project } from '../types/resume';
 import TechChips from './TechChips';
 import ContributionMeter from './ContributionMeter';
 import ImageStrip from './ImageStrip';
+
+/** resume.json에서 자체 개발 프로젝트의 client 값 */
+const SELF_DEVELOPED = '자체 개발';
 import { period } from '../utils/date';
 
 export function Highlights({ items }: { items: string[] }) {
@@ -54,7 +57,8 @@ export default function ProjectEntry({ project: p }: { project: Project }) {
       {p.description && <Typography color="text.secondary">{p.description}</Typography>}
       <ContributionMeter items={p.contributions ?? []} />
       <Highlights items={p.highlights} />
-      <ImageStrip images={p.images ?? []} name={p.name} />
+      {/* 고객사 결과물이면 화면 출처를 밝힌다 (자체 개발은 표시하지 않음) */}
+      <ImageStrip images={p.images ?? []} name={p.name} credit={p.client !== SELF_DEVELOPED ? p.client : undefined} />
       <TechChips items={p.tech} />
     </Stack>
   );
