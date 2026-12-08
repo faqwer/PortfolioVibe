@@ -8,8 +8,13 @@ use sqlx::FromRow;
 #[serde(rename_all = "camelCase")]
 pub struct Resume {
     pub basics: Basics,
+    /// 핵심 역량 (0002 마이그레이션에서 추가)
+    #[serde(default)]
+    pub competencies: Vec<Competency>,
     pub skills: Vec<SkillGroup>,
     pub experience: Vec<Experience>,
+    /// 회사와 무관한 개인 프로젝트 (회사 프로젝트는 experience[].projects)
+    #[serde(default)]
     pub projects: Vec<Project>,
     pub education: Vec<Education>,
 }
@@ -25,6 +30,9 @@ pub struct Basics {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
     pub summary: String,
+    /// 프로필 사진 경로 (예: "/profile.jpg", public/에 파일을 둔다)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<String>,
     /// profile_links 테이블에서 따로 조회
     #[serde(default)]
     #[sqlx(skip)]
@@ -35,6 +43,12 @@ pub struct Basics {
 pub struct Link {
     pub label: String,
     pub url: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, FromRow)]
+pub struct Competency {
+    pub area: String,
+    pub description: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
@@ -53,16 +67,34 @@ pub struct Experience {
     /// "YYYY-MM", 없으면 재직 중
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end: Option<String>,
+    /// 회사 단위 요약
     #[serde(default)]
     pub highlights: Vec<String>,
     #[serde(default)]
     pub tech: Vec<String>,
+    /// 이 회사에서 수행한 프로젝트 (projects.experience_id로 따로 조회)
+    #[serde(default)]
+    #[sqlx(skip)]
+    pub projects: Vec<Project>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Project {
     pub name: String,
-    pub description: String,
+    /// 고객사(발주처)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client: Option<String>,
+    /// "YYYY-MM"
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<String>,
+    /// "YYYY-MM", 없으면 진행 중
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end: Option<String>,
+    /// 담당 영역
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     #[serde(default)]
     pub highlights: Vec<String>,
     #[serde(default)]

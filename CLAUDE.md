@@ -30,6 +30,8 @@
   - 배열: `#[serde(default)] Vec<String>` ↔ `string[]` ↔ `text[] NOT NULL DEFAULT '{}'`
   - DB 컬럼명이 다르면 SELECT에서 alias (`start_ym AS start`, `end_ym AS "end"`)
 - 이미 적용된 마이그레이션 파일은 수정하지 않는다. 스키마 변경은 새 번호의 파일로 (`0002_*.sql`).
+- **회사에서 한 프로젝트는 `experience[].projects`에** 넣는다(DB: `projects.experience_id`). 최상위 `projects`는 회사와 무관한 개인 프로젝트 전용. `client`는 고객사(발주처)이지 근무 회사가 아니다.
+- 프로필 사진: 파일은 `public/`에 두고 `basics.photo`에 경로(`/profile.jpg`)를 적는다. 없으면 이름 첫 글자 자리 표시.
 - 이력서 문구는 컴포넌트에 하드코딩하지 않고 `resume.json`에 둔다.
 - 날짜는 `"YYYY-MM"` 문자열, `end`가 없으면 "현재"로 표시.
 - MUI는 `sx`와 `Stack`/`Box` 위주. 색은 `theme.ts` 팔레트를 쓰고 하드코딩하지 않는다.
