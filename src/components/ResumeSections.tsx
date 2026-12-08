@@ -1,27 +1,16 @@
 import { type ReactNode, useState } from 'react';
-import { Box, Button, Divider, Link, Stack, Typography } from '@mui/material';
+import { Box, Button, Divider, Stack, Typography } from '@mui/material';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import type { Competency, Education, Experience, Project, SkillGroup } from '../types/resume';
 import Section from './Section';
 import TechChips from './TechChips';
+import ProjectEntry, { Highlights } from './ProjectEntry';
+import { period } from '../utils/date';
+import ProjectTimeline from './ProjectTimeline';
 
-const formatYm = (ym: string) => ym.replace('-', '.');
-const period = (start: string, end?: string) => `${formatYm(start)} – ${end ? formatYm(end) : '현재'}`;
-
-/** 처음에 펼쳐 보여 줄 프로젝트 수 */
+/** 개인 프로젝트 목록에서 처음에 펼쳐 보여 줄 수 */
 const INITIAL_PROJECTS = 6;
-
-function Highlights({ items }: { items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <Box component="ul" sx={{ m: 0, pl: 2.5, '& li': { mb: 0.5, lineHeight: 1.7 } }}>
-      {items.map((h) => (
-        <li key={h}>{h}</li>
-      ))}
-    </Box>
-  );
-}
 
 function EntryHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: string }) {
   return (
@@ -49,6 +38,16 @@ function LabeledRow({ label, children }: { label: string; children: ReactNode })
   );
 }
 
+export function EducationSection({ education }: { education: Education[] }) {
+  return (
+    <Section title="Education">
+      {education.map((ed) => (
+        <EntryHeader key={ed.school} title={ed.school} subtitle={ed.degree} right={period(ed.start, ed.end)} />
+      ))}
+    </Section>
+  );
+}
+
 export function CompetenciesSection({ competencies }: { competencies: Competency[] }) {
   return (
     <Section title="Core Competencies">
@@ -73,55 +72,36 @@ export function SkillsSection({ skills }: { skills: SkillGroup[] }) {
   );
 }
 
-function ProjectEntry({ project: p }: { project: Project }) {
-  const title = p.link ? (
-    <Link href={p.link} target="_blank" rel="noreferrer" underline="hover" sx={{ fontWeight: 700 }}>
-      {p.name}
-    </Link>
-  ) : (
-    <Typography sx={{ fontWeight: 700 }}>{p.name}</Typography>
-  );
-
+export function ExperienceSection({ experience }: { experience: Experience[] }) {
   return (
-    <Stack spacing={1.25}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', gap: 0.5 }}>
-        <Box>
-          {title}
-          {p.client && (
-            <Typography variant="body2" color="text.secondary">
-              고객사 · {p.client}
-            </Typography>
+    <Section title="Experience">
+      {experience.map((e) => (
+        <Stack key={`${e.company}-${e.start}`} spacing={2}>
+          <EntryHeader title={e.company} subtitle={e.role} right={period(e.start, e.end)} />
+          <Highlights items={e.highlights} />
+          <TechChips items={e.tech} />
+          {e.projects.length > 0 && (
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" color="primary" sx={{ mb: 1, fontWeight: 700, letterSpacing: '0.02em' }}>
+                수행 프로젝트 ({e.projects.length})
+              </Typography>
+              <ProjectTimeline projects={e.projects} />
+            </Box>
           )}
-        </Box>
-        {p.start && (
-          <Typography color="text.secondary" sx={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
-            {period(p.start, p.end)}
-          </Typography>
-        )}
-      </Stack>
-      {p.role && (
-        <Typography variant="body2" color="text.secondary">
-          <Box component="span" sx={{ fontWeight: 600, color: 'text.primary', mr: 1 }}>
-            담당
-          </Box>
-          {p.role}
-        </Typography>
-      )}
-      {p.description && <Typography color="text.secondary">{p.description}</Typography>}
-      <Highlights items={p.highlights} />
-      <TechChips items={p.tech} />
-    </Stack>
+        </Stack>
+      ))}
+    </Section>
   );
 }
 
-/** 프로젝트 목록. 처음엔 INITIAL_PROJECTS개만 보여 주고 '더 보기'로 펼친다. */
-function ProjectList({ projects }: { projects: Project[] }) {
+/** 회사와 무관한 개인 프로젝트 */
+export function ProjectsSection({ projects }: { projects: Project[] }) {
   const [expanded, setExpanded] = useState(false);
   const hidden = projects.length - INITIAL_PROJECTS;
   const visible = expanded || hidden <= 0 ? projects : projects.slice(0, INITIAL_PROJECTS);
 
   return (
-    <Stack spacing={3}>
+    <Section title={`Projects (${projects.length})`}>
       {visible.map((p, i) => (
         <Stack key={`${p.name}-${p.start ?? i}`} spacing={3}>
           {i > 0 && <Divider />}
@@ -137,58 +117,6 @@ function ProjectList({ projects }: { projects: Project[] }) {
           {expanded ? '접기' : `프로젝트 ${hidden}개 더 보기`}
         </Button>
       )}
-    </Stack>
-  );
-}
-
-export function ExperienceSection({ experience }: { experience: Experience[] }) {
-  return (
-    <Section title="Experience">
-      {experience.map((e) => (
-        <Stack key={`${e.company}-${e.start}`} spacing={2}>
-          <EntryHeader title={e.company} subtitle={e.role} right={period(e.start, e.end)} />
-          <Highlights items={e.highlights} />
-          <TechChips items={e.tech} />
-          {e.projects.length > 0 && (
-            <Box
-              sx={{
-                mt: 1,
-                pl: { xs: 2, sm: 3 },
-                borderLeft: 2,
-                borderColor: 'divider',
-              }}
-            >
-              <Typography
-                variant="subtitle2"
-                color="primary"
-                sx={{ mb: 2, fontWeight: 700, letterSpacing: '0.02em' }}
-              >
-                수행 프로젝트 ({e.projects.length})
-              </Typography>
-              <ProjectList projects={e.projects} />
-            </Box>
-          )}
-        </Stack>
-      ))}
-    </Section>
-  );
-}
-
-/** 회사와 무관한 개인 프로젝트 */
-export function ProjectsSection({ projects }: { projects: Project[] }) {
-  return (
-    <Section title={`Side Projects (${projects.length})`}>
-      <ProjectList projects={projects} />
-    </Section>
-  );
-}
-
-export function EducationSection({ education }: { education: Education[] }) {
-  return (
-    <Section title="Education">
-      {education.map((ed) => (
-        <EntryHeader key={ed.school} title={ed.school} subtitle={ed.degree} right={period(ed.start, ed.end)} />
-      ))}
     </Section>
   );
 }

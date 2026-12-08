@@ -56,7 +56,7 @@ pub async fn fetch_resume(pool: &PgPool) -> Result<Resume> {
         .fetch_all(pool),
         sqlx::query_as::<_, ProjectRow>(
             r#"SELECT experience_id, name, client, start_ym AS start, end_ym AS "end", role,
-                      description, highlights, tech, link
+                      description, highlights, tech, link, contributions, images
                FROM resume.projects ORDER BY sort_order"#,
         )
         .fetch_all(pool),
@@ -197,8 +197,8 @@ async fn insert_project(
     sqlx::query(
         "INSERT INTO resume.projects
            (experience_id, name, client, start_ym, end_ym, role, description,
-            highlights, tech, link, sort_order)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+            highlights, tech, link, contributions, images, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
     )
     .bind(experience_id)
     .bind(&p.name)
@@ -210,6 +210,8 @@ async fn insert_project(
     .bind(&p.highlights)
     .bind(&p.tech)
     .bind(&p.link)
+    .bind(sqlx::types::Json(&p.contributions))
+    .bind(&p.images)
     .bind(sort_order as i32)
     .execute(&mut **tx)
     .await?;
