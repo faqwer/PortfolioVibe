@@ -24,4 +24,12 @@ dist-ssr
 *.sw?
 
 # Rust
-server/target
+/target
+
+# 환경 변수 (비밀 정보)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel

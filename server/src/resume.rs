@@ -1,6 +1,8 @@
 //! 이력서 데이터 모델. `src/types/resume.ts`와 필드가 1:1로 대응합니다.
+//! DB 조회 결과도 `FromRow`로 이 타입에 바로 매핑합니다 (컬럼명은 SQL에서 alias로 맞춤).
 
 use serde::{Deserialize, Serialize};
+use sqlx::FromRow;
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -12,7 +14,7 @@ pub struct Resume {
     pub education: Vec<Education>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Basics {
     pub name: String,
@@ -23,23 +25,25 @@ pub struct Basics {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
     pub summary: String,
+    /// profile_links 테이블에서 따로 조회
     #[serde(default)]
+    #[sqlx(skip)]
     pub links: Vec<Link>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Link {
     pub label: String,
     pub url: String,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct SkillGroup {
     pub category: String,
     pub items: Vec<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct Experience {
     pub company: String,
@@ -55,7 +59,7 @@ pub struct Experience {
     pub tech: Vec<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Project {
     pub name: String,
     pub description: String,
@@ -67,7 +71,7 @@ pub struct Project {
     pub link: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Education {
     pub school: String,
     pub degree: String,

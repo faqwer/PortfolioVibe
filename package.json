@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "server": "cargo run --manifest-path server/Cargo.toml",
-    "start": "npm run build && cargo run --release --manifest-path server/Cargo.toml"
+    "server": "cargo run --bin server",
+    "start": "npm run build && cargo run --release --bin server",
+    "seed": "cargo run --bin server -- seed"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

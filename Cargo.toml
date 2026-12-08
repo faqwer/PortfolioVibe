@@ -1,0 +1,44 @@
+# Vercel Rust 런타임은 루트의 Cargo.toml과 api/*.rs를 찾으므로 매니페스트를 루트에 둔다.
+# 루트의 src/는 React 코드이므로 Cargo 자동 탐색을 끄고 경로를 모두 명시한다.
+
+[package]
+name = "portfolio-vibe"
+version = "0.1.0"
+edition = "2024"
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[lib]
+name = "portfolio"
+path = "server/src/lib.rs"
+
+# Vercel 함수: /api/resume
+[[bin]]
+name = "resume"
+path = "api/resume.rs"
+
+# 로컬 개발 서버 + seed 명령
+[[bin]]
+name = "server"
+path = "server/src/bin/server.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+dotenvy = "0.15.7"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros"] }
+tokio = { version = "1.54.1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.7.1", features = ["cors", "fs", "trace"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+vercel_runtime = { version = "2.4.1", features = ["axum"] }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
