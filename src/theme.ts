@@ -18,6 +18,8 @@ export function buildTheme(mode: ColorMode) {
       h2: { fontSize: '1.15rem', fontWeight: 700, letterSpacing: '0.02em' },
     },
     components: {
+      // 한글은 어절 단위로 줄바꿈해 가독성을 높이고, 긴 URL·영문은 넘치지 않게 끊는다
+      MuiCssBaseline: { styleOverrides: { body: { wordBreak: 'keep-all', overflowWrap: 'break-word' } } },
       MuiPaper: { defaultProps: { variant: 'outlined' } },
     },
   });
