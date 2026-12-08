@@ -55,10 +55,10 @@ export default function ImageStrip({ images, name, credit }: Props) {
           scrollSnapType: 'x mandatory',
           overscrollBehaviorX: 'contain',
           pb: 1,
-          // 부모 패딩까지 꽉 차게 스크롤되도록
-          mx: { xs: -2, sm: -3 },
-          px: { xs: 2, sm: 3 },
-          scrollPaddingInline: { xs: 16, sm: 24 },
+          // 본문보다 조금 넓게 쓰되, 패널 테두리와는 여백(xs 8px, sm 12px)을 남긴다
+          mx: { xs: -1, sm: -1.5 },
+          px: { xs: 1, sm: 1.5 },
+          scrollPaddingInline: { xs: 8, sm: 12 },
           '&:focus-visible': { outline: 2, outlineColor: 'primary.main', outlineOffset: 2 },
           // 양 끝 투명 그라데이션 (마스크는 알파만 쓰므로 색은 의미 없음)
           maskImage: mask,
