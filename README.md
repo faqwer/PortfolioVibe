@@ -1,6 +1,6 @@
 # PortfolioVibe
 
-React + Rust로 만든 이력서 포트폴리오.
+React + Rust로 만든 이력서 포트폴리오. → https://portfolio-vibe-gamma.vercel.app
 
 | 영역 | 스택 |
 | --- | --- |

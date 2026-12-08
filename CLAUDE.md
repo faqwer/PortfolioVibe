@@ -2,6 +2,9 @@
 
 이력서 포트폴리오. React(루트) + Rust Axum + Supabase(Postgres). Vercel 배포. 응답·주석은 한국어.
 
+- Production: https://portfolio-vibe-gamma.vercel.app (공개)
+- Preview: `https://portfolio-vibe-git-<branch의 /를 ->-faqwer.vercel.app` (Vercel 로그인 필요)
+
 ## 구조
 
 - `src/` — React 19 + TypeScript + Vite
