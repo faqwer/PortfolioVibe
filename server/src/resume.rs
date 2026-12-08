@@ -13,6 +13,8 @@ pub struct Resume {
     pub competencies: Vec<Competency>,
     pub skills: Vec<SkillGroup>,
     pub experience: Vec<Experience>,
+    /// 회사와 무관한 개인 프로젝트 (회사 프로젝트는 experience[].projects)
+    #[serde(default)]
     pub projects: Vec<Project>,
     pub education: Vec<Education>,
 }
@@ -28,6 +30,9 @@ pub struct Basics {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
     pub summary: String,
+    /// 프로필 사진 경로 (예: "/profile.jpg", public/에 파일을 둔다)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<String>,
     /// profile_links 테이블에서 따로 조회
     #[serde(default)]
     #[sqlx(skip)]
@@ -62,10 +67,15 @@ pub struct Experience {
     /// "YYYY-MM", 없으면 재직 중
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end: Option<String>,
+    /// 회사 단위 요약
     #[serde(default)]
     pub highlights: Vec<String>,
     #[serde(default)]
     pub tech: Vec<String>,
+    /// 이 회사에서 수행한 프로젝트 (projects.experience_id로 따로 조회)
+    #[serde(default)]
+    #[sqlx(skip)]
+    pub projects: Vec<Project>,
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]

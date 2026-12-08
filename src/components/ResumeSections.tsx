@@ -73,20 +73,6 @@ export function SkillsSection({ skills }: { skills: SkillGroup[] }) {
   );
 }
 
-export function ExperienceSection({ experience }: { experience: Experience[] }) {
-  return (
-    <Section title="Experience">
-      {experience.map((e) => (
-        <Stack key={`${e.company}-${e.start}`} spacing={1.25}>
-          <EntryHeader title={e.company} subtitle={e.role} right={period(e.start, e.end)} />
-          <Highlights items={e.highlights} />
-          <TechChips items={e.tech} />
-        </Stack>
-      ))}
-    </Section>
-  );
-}
-
 function ProjectEntry({ project: p }: { project: Project }) {
   const title = p.link ? (
     <Link href={p.link} target="_blank" rel="noreferrer" underline="hover" sx={{ fontWeight: 700 }}>
@@ -101,7 +87,11 @@ function ProjectEntry({ project: p }: { project: Project }) {
       <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', gap: 0.5 }}>
         <Box>
           {title}
-          {p.client && <Typography color="text.secondary">{p.client}</Typography>}
+          {p.client && (
+            <Typography variant="body2" color="text.secondary">
+              고객사 · {p.client}
+            </Typography>
+          )}
         </Box>
         {p.start && (
           <Typography color="text.secondary" sx={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
@@ -124,13 +114,14 @@ function ProjectEntry({ project: p }: { project: Project }) {
   );
 }
 
-export function ProjectsSection({ projects }: { projects: Project[] }) {
+/** 프로젝트 목록. 처음엔 INITIAL_PROJECTS개만 보여 주고 '더 보기'로 펼친다. */
+function ProjectList({ projects }: { projects: Project[] }) {
   const [expanded, setExpanded] = useState(false);
   const hidden = projects.length - INITIAL_PROJECTS;
   const visible = expanded || hidden <= 0 ? projects : projects.slice(0, INITIAL_PROJECTS);
 
   return (
-    <Section title={`Projects (${projects.length})`}>
+    <Stack spacing={3}>
       {visible.map((p, i) => (
         <Stack key={`${p.name}-${p.start ?? i}`} spacing={3}>
           {i > 0 && <Divider />}
@@ -146,6 +137,48 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           {expanded ? '접기' : `프로젝트 ${hidden}개 더 보기`}
         </Button>
       )}
+    </Stack>
+  );
+}
+
+export function ExperienceSection({ experience }: { experience: Experience[] }) {
+  return (
+    <Section title="Experience">
+      {experience.map((e) => (
+        <Stack key={`${e.company}-${e.start}`} spacing={2}>
+          <EntryHeader title={e.company} subtitle={e.role} right={period(e.start, e.end)} />
+          <Highlights items={e.highlights} />
+          <TechChips items={e.tech} />
+          {e.projects.length > 0 && (
+            <Box
+              sx={{
+                mt: 1,
+                pl: { xs: 2, sm: 3 },
+                borderLeft: 2,
+                borderColor: 'divider',
+              }}
+            >
+              <Typography
+                variant="subtitle2"
+                color="primary"
+                sx={{ mb: 2, fontWeight: 700, letterSpacing: '0.02em' }}
+              >
+                수행 프로젝트 ({e.projects.length})
+              </Typography>
+              <ProjectList projects={e.projects} />
+            </Box>
+          )}
+        </Stack>
+      ))}
+    </Section>
+  );
+}
+
+/** 회사와 무관한 개인 프로젝트 */
+export function ProjectsSection({ projects }: { projects: Project[] }) {
+  return (
+    <Section title={`Side Projects (${projects.length})`}>
+      <ProjectList projects={projects} />
     </Section>
   );
 }

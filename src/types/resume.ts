@@ -12,6 +12,8 @@ export interface Basics {
   phone?: string;
   location?: string;
   summary: string;
+  /** 프로필 사진 경로 (예: "/profile.jpg", public/에 파일을 둔다) */
+  photo?: string;
   links: Link[];
 }
 
@@ -32,8 +34,11 @@ export interface Experience {
   start: string;
   /** "YYYY-MM", 없으면 재직 중 */
   end?: string;
+  /** 회사 단위 요약 */
   highlights: string[];
   tech: string[];
+  /** 이 회사에서 수행한 프로젝트 */
+  projects: Project[];
 }
 
 export interface Project {
@@ -64,6 +69,7 @@ export interface Resume {
   competencies: Competency[];
   skills: SkillGroup[];
   experience: Experience[];
+  /** 회사와 무관한 개인 프로젝트 */
   projects: Project[];
   education: Education[];
 }
