@@ -8,13 +8,15 @@ import TechChips from './TechChips';
 import ProjectEntry, { Highlights } from './ProjectEntry';
 import { period } from '../utils/date';
 import ProjectTimeline from './ProjectTimeline';
+import { useDense } from './density';
 
 /** 개인 프로젝트 목록에서 처음에 펼쳐 보여 줄 수 */
 const INITIAL_PROJECTS = 6;
 
 function EntryHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: string }) {
+  const dense = useDense();
   return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', gap: 0.5 }}>
+    <Stack direction={dense ? 'column' : { xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', gap: 0.5 }}>
       <Box>
         <Typography sx={{ fontWeight: 700 }}>{title}</Typography>
         {subtitle && <Typography color="text.secondary">{subtitle}</Typography>}
@@ -30,9 +32,10 @@ function EntryHeader({ title, subtitle, right }: { title: string; subtitle?: str
 
 /** 라벨 열 + 내용 열 (좁은 화면에서는 위아래로) */
 function LabeledRow({ label, children }: { label: string; children: ReactNode }) {
+  const dense = useDense();
   return (
-    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.75, sm: 2 }}>
-      <Typography sx={{ fontWeight: 600, minWidth: 140, flexShrink: 0 }}>{label}</Typography>
+    <Stack direction={dense ? 'column' : { xs: 'column', sm: 'row' }} spacing={dense ? 0.75 : { xs: 0.75, sm: 2 }}>
+      <Typography sx={{ fontWeight: 600, minWidth: dense ? 0 : 140, flexShrink: 0 }}>{label}</Typography>
       <Box sx={{ flex: 1 }}>{children}</Box>
     </Stack>
   );
