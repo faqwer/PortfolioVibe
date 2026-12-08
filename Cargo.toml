@@ -5,6 +5,8 @@
 name = "portfolio-vibe"
 version = "0.1.0"
 edition = "2024"
+# Vercel 빌드 환경의 rustc 버전. MSRV-aware resolver가 이 버전과 호환되는 의존성만 고른다.
+rust-version = "1.92"
 autobins = false
 autoexamples = false
 autotests = false
@@ -30,7 +32,7 @@ axum = "0.8.9"
 dotenvy = "0.15.7"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.157"
-sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros"] }
 tokio = { version = "1.54.1", features = ["full"] }
 tower = "0.5"
 tower-http = { version = "0.7.1", features = ["cors", "fs", "trace"] }

@@ -13,6 +13,8 @@ description: PortfolioVibe의 Rust 서버와 React 프론트엔드를 빌드하�
 export PATH="$HOME/.cargo/bin:$PATH"
 cd /s/wd/PortfolioVibe
 cargo build 2>&1 | tail -20   # lib + server + resume(Vercel 함수)
+# Cargo.toml/Cargo.lock이 바뀌었으면 Vercel과 같은 rustc로도 확인
+git diff --quiet HEAD -- Cargo.toml Cargo.lock || cargo +1.92 build --bins 2>&1 | tail -5
 npm run build 2>&1 | tail -20
 ```
 
