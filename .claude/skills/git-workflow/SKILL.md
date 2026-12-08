@@ -36,7 +36,7 @@ git commit -m "<type>: <한국어 요약>"
 - 메시지: Conventional Commits, 설명은 한국어, 50자 내외 명령형 요약. 필요하면 빈 줄 뒤 본문에 "왜"를 적는다.
   - 예: `feat: 자격증 섹션 추가`, `content: 경력 사항 반영`, `fix: 다크 모드 칩 대비 수정`
 - 메시지 끝에 시스템이 지정한 Co-Authored-By 줄을 붙인다.
-- 절대 커밋하지 않을 것: `dist/`, `server/target/`, `node_modules/`, `.env*`, `.claude/settings.local.json`, 비밀 정보. 스테이징 목록에 보이면 멈추고 보고.
+- 절대 커밋하지 않을 것: `dist/`, `target/`, `node_modules/`, `.env`(`.env.example`은 OK), `.vercel/`, `.claude/settings.local.json`, 비밀 정보(접속 문자열·키). diff에 `postgresql://...:비밀번호@` 같은 값이 보이면 즉시 멈춘다. 스테이징 목록에 보이면 멈추고 보고.
 - 논리적으로 다른 변경은 커밋을 나눈다 (예: 스키마 변경 / 내용 반영).
 
 ## 3. 마무리 — main에 머지

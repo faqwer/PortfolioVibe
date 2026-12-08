@@ -12,7 +12,7 @@ description: PortfolioVibe의 Rust 서버와 React 프론트엔드를 빌드하�
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
 cd /s/wd/PortfolioVibe
-cargo build --manifest-path server/Cargo.toml 2>&1 | tail -20
+cargo build 2>&1 | tail -20   # lib + server + resume(Vercel 함수)
 npm run build 2>&1 | tail -20
 ```
 
@@ -22,7 +22,7 @@ npm run build 2>&1 | tail -20
 ## 2. 서버 실행 (백그라운드)
 
 ```bash
-export PATH="$HOME/.cargo/bin:$PATH"; cd /s/wd/PortfolioVibe && cargo run --manifest-path server/Cargo.toml
+export PATH="$HOME/.cargo/bin:$PATH"; cd /s/wd/PortfolioVibe && cargo run --bin server
 ```
 
 `run_in_background: true`로 실행하고 task id를 기억한다.
@@ -31,12 +31,13 @@ export PATH="$HOME/.cargo/bin:$PATH"; cd /s/wd/PortfolioVibe && cargo run --mani
 
 ```bash
 for i in $(seq 1 30); do curl -s localhost:8080/api/health >/dev/null && break; sleep 1; done
-curl -s -o /dev/null -w "resume %{http_code}\n" localhost:8080/api/resume
+curl -s -o /dev/null -D - localhost:8080/api/resume | grep -iE "^HTTP|x-resume-source"
 curl -s localhost:8080/api/resume | head -c 400; echo
 curl -s -o /dev/null -w "spa %{http_code}\n" localhost:8080/any/route
 ```
 
-- `/api/resume`가 500이면 본문에 serde 에러 위치(`line X column Y`)가 나온다 → `server/data/resume.json`을 고친다.
+- `x-resume-source`: `.env`에 `DATABASE_URL`이 있으면 `db`가 기대값. `file`이면 서버 로그의 WARN(DB 조회 실패 사유)을 확인해 보고한다. DATABASE_URL이 없으면 `file`이 정상.
+- `/api/resume`가 500이면 대체 데이터(resume.json)까지 실패한 것 → 서버 로그의 serde 에러 위치(`line X column Y`)로 `server/data/resume.json`을 고친다.
 - 포트 8080이 이미 사용 중이면 기존 서버 프로세스를 확인한다.
 
 ## 4. 화면 확인 (Claude in Chrome 사용 가능 시)
