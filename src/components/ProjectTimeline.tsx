@@ -1,5 +1,7 @@
 import { type KeyboardEvent, type ReactNode, useId, useMemo, useRef, useState } from 'react';
-import { Box, Typography, useMediaQuery } from '@mui/material';
+import { Box, Button, Typography, useMediaQuery } from '@mui/material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import ExpandLess from '@mui/icons-material/ExpandLess';
 import { alpha, keyframes } from '@mui/material/styles';
 import TouchAppOutlined from '@mui/icons-material/TouchAppOutlined';
 import type { Project } from '../types/resume';
@@ -26,6 +28,9 @@ const nowYm = () => {
 /** 넓은 화면: 이름 열 | 타임라인 열. 좁은 화면(compact)은 이름 위, 막대 아래로 쌓는다. */
 const GRID_COLUMNS = '250px 1fr';
 
+/** 처음에 보여 줄 최근 프로젝트 수 (나머지는 "전체 보기"로 펼친다) */
+const INITIAL_ROWS = 10;
+
 interface Props {
   /** 최신순으로 정렬된 프로젝트 (첫 항목이 기본 선택) */
   projects: Project[];
@@ -39,6 +44,7 @@ export default function ProjectTimeline({ projects }: Props) {
   const dated = useMemo(() => projects.filter((p) => p.start), [projects]);
   const [selected, setSelected] = useState(0);
   const [interacted, setInteracted] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const detailRef = useRef<HTMLDivElement>(null);
   const detailId = useId();
   // 600px 미만: 가로 스크롤 없이 세로로 쌓는 배치
@@ -54,6 +60,13 @@ export default function ProjectTimeline({ projects }: Props) {
   }, [dated]);
 
   if (dated.length === 0) return null;
+
+  const hiddenCount = dated.length - INITIAL_ROWS;
+  const toggleAll = () => {
+    // 접을 때 선택한 행이 숨겨지면 최신 프로젝트로 되돌린다
+    if (showAll && selected >= INITIAL_ROWS) setSelected(0);
+    setShowAll((v) => !v);
+  };
 
   // 접힌 상태(-1)에서 넓은 화면으로 바뀌면 최신 프로젝트를 보여 준다
   const active = selected < 0 && !compact ? 0 : selected;
@@ -167,7 +180,7 @@ export default function ProjectTimeline({ projects }: Props) {
           </Box>
 
           {/* 프로젝트 행 */}
-          {dated.map((p, i) => {
+          {(showAll ? dated : dated.slice(0, INITIAL_ROWS)).map((p, i) => {
             const start = toMonth(p.start!);
             const end = toMonth(p.end ?? range.now);
             const left = ((start - range.from) / range.total) * 100;
@@ -207,9 +220,9 @@ export default function ProjectTimeline({ projects }: Props) {
                       borderRight: compact ? 0 : 1,
                       borderColor: 'divider',
                       px: compact ? 0 : 1.5,
-                      py: compact ? 0 : 0.75,
+                      py: compact ? 0 : 0.5,
                       mb: compact ? 0.75 : 0,
-                      minHeight: compact ? 0 : 40,
+                      minHeight: compact ? 0 : 36,
                       display: 'flex',
                       alignItems: 'center',
                       gap: 0.75,
@@ -248,7 +261,7 @@ export default function ProjectTimeline({ projects }: Props) {
                     </Typography>
                   </Box>
 
-                  <Box sx={(t) => ({ position: 'relative', minHeight: compact ? 14 : 34, ...gridLines(t.palette.divider) })}>
+                  <Box sx={(t) => ({ position: 'relative', minHeight: compact ? 14 : 30, ...gridLines(t.palette.divider) })}>
                     <Box
                       aria-hidden
                       sx={{
@@ -273,6 +286,17 @@ export default function ProjectTimeline({ projects }: Props) {
             );
           })}
         </Box>
+
+        {hiddenCount > 0 && (
+          <Button
+            fullWidth
+            onClick={toggleAll}
+            endIcon={showAll ? <ExpandLess /> : <ExpandMore />}
+            sx={{ borderTop: 1, borderColor: 'divider', borderRadius: 0, py: 1 }}
+          >
+            {showAll ? '최근 프로젝트만 보기' : `전체 ${dated.length}개 보기 (+${hiddenCount})`}
+          </Button>
+        )}
       </Box>
 
       {!compact && detail}

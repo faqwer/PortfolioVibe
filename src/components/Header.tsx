@@ -42,52 +42,80 @@ function ContactItem({ icon, children }: { icon: ReactNode; children: ReactNode 
 /** URL에서 프로토콜을 뺀 표시용 주소 (https://github.com/faqwer → github.com/faqwer) */
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+function Contacts({ basics }: { basics: Basics }) {
+  return (
+    <Stack spacing={1} sx={{ minWidth: 0, color: 'text.secondary' }}>
+      <ContactItem icon={<EmailOutlined />}>
+        <Link href={`mailto:${basics.email}`} color="inherit" underline="hover">
+          {basics.email}
+        </Link>
+      </ContactItem>
+      {basics.phone && (
+        <ContactItem icon={<PhoneOutlined />}>
+          <Link href={`tel:${basics.phone.replace(/[^\d+]/g, '')}`} color="inherit" underline="hover">
+            {basics.phone}
+          </Link>
+        </ContactItem>
+      )}
+      {basics.location && <ContactItem icon={<PlaceOutlined />}>{basics.location}</ContactItem>}
+      {basics.links.map((l) => (
+        <ContactItem key={l.url} icon={/github\.com/.test(l.url) ? <GitHub /> : <LinkOutlined />}>
+          <Link href={l.url} target="_blank" rel="noreferrer" color="inherit" underline="hover">
+            {displayUrl(l.url)}
+          </Link>
+        </ContactItem>
+      ))}
+    </Stack>
+  );
+}
+
+function NameTitle({ basics, size }: { basics: Basics; size: { xs: string; sm: string } | string }) {
+  return (
+    <Box sx={{ minWidth: 0 }}>
+      <Typography variant="h1" sx={{ fontSize: size }}>
+        {basics.name}
+      </Typography>
+      <Typography variant="h6" color="primary" sx={{ mt: 0.5, fontWeight: 600 }}>
+        {basics.title}
+      </Typography>
+    </Box>
+  );
+}
+
+/** 자기소개 (문단 사이 줄바꿈 유지) */
+export function Summary({ text }: { text: string }) {
+  return <Typography sx={{ lineHeight: 1.8, whiteSpace: 'pre-line' }}>{text}</Typography>;
+}
+
+/** 넓은 화면 사이드바용: 사진 → 이름·직함 → 연락처를 세로로 */
+export function ProfileCard({ basics }: { basics: Basics }) {
+  return (
+    <Stack component="header" spacing={2} sx={{ pt: 1 }}>
+      <ProfilePhoto name={basics.name} photo={basics.photo} />
+      <NameTitle basics={basics} size="2rem" />
+      <Contacts basics={basics} />
+    </Stack>
+  );
+}
+
+/** 좁은 화면용: 좌 이름·직함 / 우 사진 + 연락처 (모바일은 위아래), 아래에 자기소개 */
 export default function Header({ basics }: { basics: Basics }) {
   return (
     <Box component="header" sx={{ pt: { xs: 1, sm: 2 }, pb: { xs: 3, sm: 5 } }}>
-      {/* 좌: 이름·직함 / 우: 사진 + 연락처. 모바일에서는 위아래로 */}
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
         spacing={{ xs: 3, sm: 4 }}
         sx={{ justifyContent: 'space-between', alignItems: { xs: 'stretch', sm: 'center' } }}
       >
-        <Box sx={{ minWidth: 0 }}>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2rem', sm: '2.5rem' } }}>
-            {basics.name}
-          </Typography>
-          <Typography variant="h6" color="primary" sx={{ mt: 0.5, fontWeight: 600 }}>
-            {basics.title}
-          </Typography>
-        </Box>
-
+        <NameTitle basics={basics} size={{ xs: '2rem', sm: '2.5rem' }} />
         <Stack direction="row" spacing={{ xs: 2, sm: 2.5 }} sx={{ alignItems: 'center', minWidth: 0 }}>
           <ProfilePhoto name={basics.name} photo={basics.photo} />
-          <Stack spacing={1} sx={{ minWidth: 0, color: 'text.secondary' }}>
-            <ContactItem icon={<EmailOutlined />}>
-              <Link href={`mailto:${basics.email}`} color="inherit" underline="hover">
-                {basics.email}
-              </Link>
-            </ContactItem>
-            {basics.phone && (
-              <ContactItem icon={<PhoneOutlined />}>
-                <Link href={`tel:${basics.phone.replace(/[^\d+]/g, '')}`} color="inherit" underline="hover">
-                  {basics.phone}
-                </Link>
-              </ContactItem>
-            )}
-            {basics.location && <ContactItem icon={<PlaceOutlined />}>{basics.location}</ContactItem>}
-            {basics.links.map((l) => (
-              <ContactItem key={l.url} icon={/github\.com/.test(l.url) ? <GitHub /> : <LinkOutlined />}>
-                <Link href={l.url} target="_blank" rel="noreferrer" color="inherit" underline="hover">
-                  {displayUrl(l.url)}
-                </Link>
-              </ContactItem>
-            ))}
-          </Stack>
+          <Contacts basics={basics} />
         </Stack>
       </Stack>
-
-      <Typography sx={{ mt: { xs: 3, sm: 4 }, lineHeight: 1.8, whiteSpace: 'pre-line' }}>{basics.summary}</Typography>
+      <Box sx={{ mt: { xs: 3, sm: 4 } }}>
+        <Summary text={basics.summary} />
+      </Box>
     </Box>
   );
 }
