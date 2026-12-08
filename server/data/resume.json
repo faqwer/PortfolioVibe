@@ -44,8 +44,14 @@
         "GSAP",
         "Canvas",
         "SVG",
-        "D3.js",
-        "Adobe Animate CC"
+        "D3.js"
+      ]
+    },
+    {
+      "category": "Design Tools",
+      "items": [
+        "Adobe Animate CC",
+        "Figma"
       ]
     },
     {
@@ -78,7 +84,6 @@
       "items": [
         "Git",
         "SVN",
-        "Figma",
         "AutoHotkey",
         "Chart.js",
         "Python",
@@ -89,7 +94,7 @@
   "experience": [
     {
       "company": "(주)아만타",
-      "role": "개발 1팀 · 과장 | 개발",
+      "role": "개발 2팀 · 과장 (Frontend)",
       "start": "2018-02",
       "highlights": [
         "천재교과서·와이비엠·동아출판·와이즈캠프·대교·지학사 등 교육 출판사의 디지털교과서, 교사용 전자저작물, 학습 콘텐츠·앱 26개 프로젝트 수행",
