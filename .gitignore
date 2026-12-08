@@ -33,3 +33,6 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# 프로필 원본 (사이트에는 줄인 profile.jpg를 쓴다)
+public/profile.png
