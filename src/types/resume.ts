@@ -15,6 +15,11 @@ export interface Basics {
   links: Link[];
 }
 
+export interface Competency {
+  area: string;
+  description: string;
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -33,7 +38,15 @@ export interface Experience {
 
 export interface Project {
   name: string;
-  description: string;
+  /** 고객사(발주처) */
+  client?: string;
+  /** "YYYY-MM" */
+  start?: string;
+  /** "YYYY-MM", 없으면 진행 중 */
+  end?: string;
+  /** 담당 영역 */
+  role?: string;
+  description?: string;
   highlights: string[];
   tech: string[];
   link?: string;
@@ -48,6 +61,7 @@ export interface Education {
 
 export interface Resume {
   basics: Basics;
+  competencies: Competency[];
   skills: SkillGroup[];
   experience: Experience[];
   projects: Project[];

@@ -8,6 +8,9 @@ use sqlx::FromRow;
 #[serde(rename_all = "camelCase")]
 pub struct Resume {
     pub basics: Basics,
+    /// 핵심 역량 (0002 마이그레이션에서 추가)
+    #[serde(default)]
+    pub competencies: Vec<Competency>,
     pub skills: Vec<SkillGroup>,
     pub experience: Vec<Experience>,
     pub projects: Vec<Project>,
@@ -38,6 +41,12 @@ pub struct Link {
 }
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
+pub struct Competency {
+    pub area: String,
+    pub description: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct SkillGroup {
     pub category: String,
     pub items: Vec<String>,
@@ -62,7 +71,20 @@ pub struct Experience {
 #[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Project {
     pub name: String,
-    pub description: String,
+    /// 고객사(발주처)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client: Option<String>,
+    /// "YYYY-MM"
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<String>,
+    /// "YYYY-MM", 없으면 진행 중
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end: Option<String>,
+    /// 담당 영역
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     #[serde(default)]
     pub highlights: Vec<String>,
     #[serde(default)]

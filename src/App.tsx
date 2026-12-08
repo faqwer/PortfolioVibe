@@ -6,7 +6,13 @@ import { useGetResumeQuery } from './store/resumeApi';
 import { STORAGE_KEY } from './store/uiSlice';
 import { buildTheme } from './theme';
 import Header from './components/Header';
-import { EducationSection, ExperienceSection, ProjectsSection, SkillsSection } from './components/ResumeSections';
+import {
+  CompetenciesSection,
+  EducationSection,
+  ExperienceSection,
+  ProjectsSection,
+  SkillsSection,
+} from './components/ResumeSections';
 
 function Resume() {
   const { data, isLoading, error } = useGetResumeQuery();
@@ -30,6 +36,7 @@ function Resume() {
     <>
       <Header basics={data.basics} />
       <Stack spacing={2.5} sx={{ pb: 8 }}>
+        {data.competencies.length > 0 && <CompetenciesSection competencies={data.competencies} />}
         {data.experience.length > 0 && <ExperienceSection experience={data.experience} />}
         {data.projects.length > 0 && <ProjectsSection projects={data.projects} />}
         {data.skills.length > 0 && <SkillsSection skills={data.skills} />}
