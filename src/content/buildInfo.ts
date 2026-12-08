@@ -89,9 +89,26 @@ export const rules: { title: string; items: string[] }[] = [
   },
 ];
 
-export const skills: { name: string; description: string }[] = [
-  { name: '/resume-update', description: '이력서 내용을 resume.json에 반영하고 DB에 seed' },
-  { name: '/add-section', description: '새 섹션·필드 추가 — Rust·TS 타입, 마이그레이션, 컴포넌트를 한 번에' },
-  { name: '/verify', description: '빌드 2종 + 서버 실행 + API·화면 확인' },
-  { name: '/git-workflow', description: '브랜치 생성 → 커밋 → push(Preview) → PR → 승인 후 머지' },
-];
+/** AI 구성: 메인 에이전트 하나 + 필요할 때 쓰는 스킬·도구 + 드물게 서브에이전트 */
+export const aiSetup = {
+  intro:
+    '시작할 때 에이전트를 역할별로 여러 개 나눌지, 하나의 에이전트에 절차를 스킬로 붙일지 고민했습니다. ' +
+    '1인 프로젝트에서는 에이전트를 나누면 맥락이 끊기고 비용만 늘어난다고 보고, 메인 에이전트 하나에 규칙과 스킬을 붙이는 구조로 시작했습니다.',
+  main: { title: 'Claude Code (메인 에이전트 하나)', detail: '개발 · 분석 · 수정 · 검증 총괄' },
+  rules: { title: 'CLAUDE.md', detail: '항상 읽는 프로젝트 규칙 — 스키마 동기화, Git 흐름, 비밀 정보, rustc 1.92' },
+  skillsLabel: '필요한 스킬을 골라 사용',
+  skills: [
+    { name: '/resume-update', icon: 'resume', detail: '이력서 내용을 resume.json에 반영하고 DB에 seed' },
+    { name: '/add-section', icon: 'add', detail: '새 섹션·필드 — Rust·TS 타입, 마이그레이션, 컴포넌트를 한 번에' },
+    { name: '/verify', icon: 'verify', detail: '빌드·타입 체크·린트 + 서버 실행, API·화면 확인' },
+    { name: '/git-workflow', icon: 'git', detail: '브랜치 → 커밋 → push(Preview) → PR → 승인 후 머지' },
+  ],
+  toolsLabel: '외부 도구·내장 기능',
+  tools: [
+    { name: 'Claude in Chrome', icon: 'browser', detail: '실제 브라우저로 데스크톱·모바일(390px) 화면 확인' },
+    { name: '/code-review · /security-review', icon: 'review', detail: '필요할 때 쓰는 내장 코드·보안 리뷰' },
+  ],
+  subagent: { title: '필요할 때만 서브에이전트', detail: '대규모 조사 · 병렬 작업 · 독립 검증 — 이 사이트에서는 거의 쓰지 않음' },
+} as const;
+
+export type AiIcon = (typeof aiSetup.skills)[number]['icon'] | (typeof aiSetup.tools)[number]['icon'];

@@ -1,12 +1,32 @@
 import { Fragment } from 'react';
-import { Box, Chip, Link, Paper, Stack, Typography } from '@mui/material';
+import { Box, Chip, Link, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import SubdirectoryArrowRight from '@mui/icons-material/SubdirectoryArrowRight';
 import GitHub from '@mui/icons-material/GitHub';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import ArticleOutlined from '@mui/icons-material/ArticleOutlined';
+import PostAddOutlined from '@mui/icons-material/PostAddOutlined';
+import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
+import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined';
+import WebOutlined from '@mui/icons-material/WebOutlined';
+import ShieldOutlined from '@mui/icons-material/ShieldOutlined';
+import RuleOutlined from '@mui/icons-material/RuleOutlined';
+import type { SvgIconComponent } from '@mui/icons-material';
 import Section from './Section';
 import TechChips from './TechChips';
-import { REPO_URL, fallback, intro, requestFlow, rules, skills, stack, whoLabel, workflow } from '../content/buildInfo';
+import {
+  REPO_URL,
+  type AiIcon,
+  aiSetup,
+  fallback,
+  intro,
+  requestFlow,
+  rules,
+  stack,
+  whoLabel,
+  workflow,
+} from '../content/buildInfo';
 
 /** 화살표: 데스크톱은 →, 모바일(세로 배치)은 ↓ */
 function FlowArrow() {
@@ -143,6 +163,88 @@ function Rules() {
   );
 }
 
+const AI_ICONS: Record<AiIcon, SvgIconComponent> = {
+  resume: ArticleOutlined,
+  add: PostAddOutlined,
+  verify: FactCheckOutlined,
+  git: AccountTreeOutlined,
+  browser: WebOutlined,
+  review: ShieldOutlined,
+};
+
+function DownArrow({ label }: { label?: string }) {
+  return (
+    <Stack aria-hidden={!label} sx={{ alignItems: 'center', color: 'text.secondary', py: 0.5 }}>
+      <ArrowDownward sx={{ fontSize: 18, color: 'text.disabled' }} />
+      {label && <Typography sx={{ fontWeight: 700, color: 'text.primary', mt: 0.25 }}>{label}</Typography>}
+    </Stack>
+  );
+}
+
+function AiCard({ name, icon, detail, mono }: { name: string; icon: AiIcon; detail: string; mono?: boolean }) {
+  const Icon = AI_ICONS[icon];
+  return (
+    <Box sx={{ p: 1.75, border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'background.paper' }}>
+      <Icon aria-hidden sx={{ fontSize: 20, color: 'primary.main', mb: 0.5 }} />
+      <Typography sx={{ fontWeight: 700, fontFamily: mono ? 'monospace' : undefined }}>{name}</Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, lineHeight: 1.6 }}>
+        {detail}
+      </Typography>
+    </Box>
+  );
+}
+
+const cardGrid = { display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' }, gap: 1.5 } as const;
+
+/** AI 구성도: 메인 에이전트 → (CLAUDE.md 규칙) → 스킬·도구 → 필요할 때만 서브에이전트 */
+function AiSetupDiagram() {
+  return (
+    <Box component="figure" aria-label="AI 구성: 메인 에이전트 하나가 CLAUDE.md 규칙을 따르며 필요한 스킬과 도구를 골라 쓰고, 서브에이전트는 필요할 때만 실행" sx={{ m: 0, p: { xs: 1.5, sm: 2 }, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+      <Box sx={(t) => ({ p: 2, borderRadius: 1, textAlign: 'center', bgcolor: alpha(t.palette.primary.main, 0.1) })}>
+        <Typography sx={{ fontWeight: 700 }}>{aiSetup.main.title}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          {aiSetup.main.detail}
+        </Typography>
+      </Box>
+
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'center', mt: 1.5, color: 'text.secondary' }}>
+        <RuleOutlined aria-hidden sx={{ fontSize: 18, color: 'primary.main' }} />
+        <Typography variant="body2">
+          <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>
+            {aiSetup.rules.title}
+          </Box>{' '}
+          · {aiSetup.rules.detail}
+        </Typography>
+      </Stack>
+
+      <DownArrow label={aiSetup.skillsLabel} />
+      <Box sx={{ ...cardGrid, mt: 1 }}>
+        {aiSetup.skills.map((s) => (
+          <AiCard key={s.name} name={s.name} icon={s.icon} detail={s.detail} mono />
+        ))}
+      </Box>
+
+      <Typography variant="body2" sx={{ fontWeight: 700, mt: 2, mb: 1 }}>
+        {aiSetup.toolsLabel}
+      </Typography>
+      <Box sx={cardGrid}>
+        {aiSetup.tools.map((s) => (
+          <AiCard key={s.name} name={s.name} icon={s.icon} detail={s.detail} />
+        ))}
+      </Box>
+
+      <Box sx={{ borderTop: 1, borderColor: 'divider', mt: 2.5, pt: 2.5 }}>
+        <Box sx={(t) => ({ p: 2, borderRadius: 1, textAlign: 'center', border: 1, borderStyle: 'dashed', borderColor: 'divider', bgcolor: alpha(t.palette.text.primary, 0.03) })}>
+          <Typography sx={{ fontWeight: 700 }}>{aiSetup.subagent.title}</Typography>
+          <Typography variant="body2" color="text.secondary">
+            {aiSetup.subagent.detail}
+          </Typography>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
 function RepoLink({ path, children }: { path: string; children: string }) {
   return (
     <Link href={path ? `${REPO_URL}/${path}` : REPO_URL} target="_blank" rel="noreferrer" underline="hover" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
@@ -188,31 +290,18 @@ export default function BuildInfo() {
         <Workflow />
       </Section>
 
+      <Section title="AI Setup">
+        <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
+          {aiSetup.intro}
+        </Typography>
+        <AiSetupDiagram />
+      </Section>
+
       <Section title="AI Rules">
         <Typography color="text.secondary">
-          AI 에이전트는 작업 전 저장소의 CLAUDE.md를 읽고 아래 규칙을 따릅니다. 반복 작업은 프로젝트 스킬로 묶어 같은 절차를 재사용합니다.
+          AI 에이전트는 작업 전 저장소의 CLAUDE.md를 읽고 아래 규칙을 따릅니다.
         </Typography>
         <Rules />
-        <Box>
-          <Typography sx={{ fontWeight: 700, mb: 1 }}>프로젝트 스킬</Typography>
-          <Paper variant="outlined" sx={{ overflow: 'hidden' }}>
-            {skills.map((s, i) => (
-              <Stack
-                key={s.name}
-                direction={{ xs: 'column', sm: 'row' }}
-                spacing={{ xs: 0.25, sm: 2 }}
-                sx={{ px: 1.75, py: 1.25, borderTop: i > 0 ? 1 : 0, borderColor: 'divider' }}
-              >
-                <Typography sx={{ fontFamily: 'monospace', fontWeight: 700, minWidth: { sm: 140 }, color: 'primary.main' }}>
-                  {s.name}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ pt: { sm: 0.25 } }}>
-                  {s.description}
-                </Typography>
-              </Stack>
-            ))}
-          </Paper>
-        </Box>
         <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 2 }}>
           <RepoLink path="blob/main/CLAUDE.md">CLAUDE.md 전문</RepoLink>
           <RepoLink path="tree/main/.claude/skills">스킬 정의</RepoLink>
